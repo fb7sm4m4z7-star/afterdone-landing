@@ -11,7 +11,7 @@
 <header><div class="wrap"><a class="logo" href="/">Afterdone</a><nav><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/" aria-current="page">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
 <main><div class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: November 27, 2026</p>
+<p class="meta">Last updated: December 1, 2026</p>
 
 <p>This policy explains what data the Afterdone app and the getafterdone.com website handle, and why. Afterdone is built to keep your Jira and Confluence data inside Atlassian: the app runs entirely on Atlassian's Forge platform and has no servers of its own.</p>
 
@@ -20,6 +20,7 @@
 <ul>
 <li>The app runs on Atlassian Forge with "Runs on Atlassian" architecture. It does not send your Jira or Confluence content to any server we operate or to any other third party.</li>
 <li>App results are stored in Forge storage inside your own Atlassian site and expire after 180 days.</li>
+<li>The app stores no Atlassian account IDs, email addresses, or user profiles. Its results can quote text from your pages and issues, which may include names your team wrote there.</li>
 <li>We do not sell personal data, and the app contains no tracking or analytics.</li>
 </ul>
 </div>
@@ -45,19 +46,25 @@
 <tr><td>Confluence page ID, title, URL, version number, and body text of pages linked to the issue or that mention its key</td><td>To compare the page with the Jira work</td><td>Read at check time. Only page ID, title, URL, version, and the quoted sentences are stored with a finding</td></tr>
 <tr><td>Findings: the conflicting page sentence, the Jira evidence, a short explanation, severity, review status, and timestamps</td><td>To show the Drift Report</td><td>Forge storage (KVS) of your installation, deleted automatically after 180 days</td></tr>
 <tr><td>Usage counters: checks run, tokens used, checks skipped, per month</td><td>To enforce the monthly check cap and show usage</td><td>Forge storage of your installation</td></tr>
-<tr><td>A hash of each issue and page pair</td><td>To skip pages that did not change since the last check</td><td>Forge storage of your installation</td></tr>
+<tr><td>A hash of each issue and page pair</td><td>To skip pages that did not change since the last check</td><td>Forge storage of your installation, stored with the finding</td></tr>
+<tr><td>Admin settings: emails on or off, checks on or off, monthly check cap</td><td>To run the App the way your admin chose</td><td>Forge storage of your installation, until uninstall</td></tr>
+<tr><td>The last error that stopped a check: time, step, and error message (no page text)</td><td>To show problems on the admin page</td><td>Forge storage of your installation, deleted automatically after 30 days</td></tr>
 </table></div>
 
 <p>Jira issues and Confluence pages may contain personal data, such as names or other information your team writes in them. The App processes this content only to detect contradictions between the page and the Jira work.</p>
+
+<h3>Personal data the App stores</h3>
+<p>The App does not store Atlassian account IDs, email addresses, display names, avatars, or any other user profile data. It never reads user profiles.</p>
+<p>A finding can still contain personal data by accident: the quoted page sentence, the Jira evidence, the issue summary, and the page title are copied from content your team wrote, and that text may name a person. For this reason we declare to Atlassian that the App stores personal data. This text is kept only in the Forge storage of your installation, for up to 180 days after the last check, and is visible only to Jira administrators on the Afterdone admin pages.</p>
 
 <h3>Language model processing</h3>
 <p>To compare a page with an issue, the App sends the page text and the issue details to the Forge LLMs API, a large language model service provided by Atlassian as part of Forge. The request is made from inside the Forge platform; we do not call any model provider directly. The App does not use your content to train any model. For how Atlassian handles Forge LLM requests, see Atlassian's documentation and terms.</p>
 
 <h3>Email notifications</h3>
-<p>When the App finds a new conflict, it can ask Jira to send an email to the issue's reporter and assignee through Jira's own notification feature. Jira decides delivery and respects each user's notification settings. The App never sees or stores email addresses.</p>
+<p>When the App finds a new conflict, it can ask Jira to send an email to the issue's reporter and assignee through Jira's own notification feature. The App only tells Jira "notify the reporter and the assignee of this issue"; Jira looks up the people, decides delivery, and respects each user's notification settings. The App never sees or stores email addresses or account IDs of the recipients. The email contains the issue key and summary, the page title and link, and the conflicting sentences. A Jira administrator can turn these emails off in Afterdone Settings.</p>
 
 <h3>App logs</h3>
-<p>Forge records technical logs when the App runs, such as issue keys, page IDs, error codes, and counts. Logs do not include page text. They stay in Atlassian's developer console, and we use them only to fix problems.</p>
+<p>Forge records technical logs when the App runs, such as issue keys, page IDs, error codes, and counts. Logs do not include page text, issue descriptions, names, or email addresses. They stay in Atlassian's developer console, are kept for the period Atlassian sets for Forge logs, and we use them only to fix problems. We can see logs from your site only if your site administrator allows log sharing for the App.</p>
 
 <h3>What the App does not do</h3>
 <ul>
@@ -96,14 +103,15 @@
 <h2>8. Retention</h2>
 <ul>
 <li>Findings in Forge storage are deleted automatically 180 days after the last check.</li>
-<li>When your organization uninstalls the App, Atlassian removes the App's Forge storage for that site according to its Forge data retention rules. We keep no copy.</li>
+<li>The last error record is deleted automatically after 30 days.</li>
+<li>When your organization uninstalls the App, Atlassian soft-deletes the App's Forge storage for that site. If the App is reinstalled within 21 days, Atlassian can relink the old data; after that, the data is deleted according to Atlassian's retention schedule for Forge hosted storage. We keep no copy, and we cannot read or restore it ourselves.</li>
 <li>Support emails and form submissions: up to 24 months after our last contact, unless the law requires longer.</li>
 <li>Marketplace license and billing records: as long as required by tax and accounting law.</li>
 </ul>
 
 <h2>9. Your rights</h2>
 <p>Depending on where you live, you may have the right to access, correct, delete, restrict, or object to the processing of your personal data, to data portability, and to withdraw consent. Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We answer within 30 days.</p>
-<p>For data the App holds inside your Atlassian site, the fastest way to delete it is to dismiss findings in the Drift Report or to uninstall the App. Your site administrator can also contact us.</p>
+<p>Data the App holds inside your Atlassian site stays in your site, and we have no access to it. To remove it before it expires, your site administrator can uninstall the App. Dismissing a finding in the Drift Report hides it from the list but does not delete it right away; it is deleted with the other findings after 180 days. If a person named in a page or issue asks you to remove their data, edit or delete the page or issue in Confluence or Jira: the App does not keep a copy beyond the finding described above. Your administrator can also write to us and we will help.</p>
 <p>If you are in the EU, you can complain to your local data protection authority. In Italy, this is the Garante per la protezione dei dati personali (garanteprivacy.it).</p>
 
 <h2>10. California</h2>
