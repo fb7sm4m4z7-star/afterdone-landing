@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, privacy, and permissions | Afterdone Docs</title>
+<meta name="description" content="What Afterdone reads, what it stores and for how long, why it needs each Atlassian permission, and how to delete your data.">
+<link rel="canonical" href="https://getafterdone.com/docs/data-and-privacy/">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap docs-layout">
+<nav class="docs-nav" aria-label="Docs">
+<p>Docs</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/drift-report/">Drift Report</a></li>
+<li><a href="/docs/settings/">Settings</a></li>
+<li><a href="/docs/how-it-works/">How it works</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/data-and-privacy/" aria-current="page">Data &amp; privacy</a></li>
+</ul>
+</nav>
+<article>
+<h1 id="data-privacy-and-permissions">Data, privacy, and permissions</h1>
+<p class="meta">Last updated: December 5, 2026</p>
+<p>Afterdone is built around one rule: <strong>your Jira and Confluence content stays inside Atlassian.</strong> This page is a plain-language summary. The <a href="/privacy/">Privacy Policy</a> and <a href="/security/">Security</a> pages are the formal versions.</p>
+<h2 id="runs-on-atlassian">Runs on Atlassian</h2>
+<ul>
+<li>Afterdone is an Atlassian Forge app with no outside servers, no Forge Remote, and no outbound network permissions.</li>
+<li>Background jobs, storage, and the AI comparison all run on Atlassian's platform. Storage follows Atlassian's Forge data residency for your site.</li>
+<li>There are no analytics, cookies, or tracking scripts in the app.</li>
+</ul>
+<h2 id="permissions">Permissions</h2>
+<p>Afterdone asks for five Atlassian permissions, and no others.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why Afterdone needs it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read:jira-work</code></td>
+<td>Receive "issue updated" and "version released" events, read the finished issue (summary, description, recent comments, links), and find an Epic's finished child issues and a release's finished issues.</td>
+</tr>
+<tr>
+<td><code>write:jira-work</code></td>
+<td>Ask Jira to email the reporter and assignee when new conflicts are found. Afterdone never creates, edits, transitions, or comments on issues.</td>
+</tr>
+<tr>
+<td><code>read:page:confluence</code></td>
+<td>Read the text and version of the pages related to an issue.</td>
+</tr>
+<tr>
+<td><code>search:confluence</code></td>
+<td>Find pages that mention an issue key, and check which pages the viewing admin is allowed to see.</td>
+</tr>
+<tr>
+<td><code>storage:app</code></td>
+<td>Save findings, settings, and monthly usage counts in the app's Forge storage for your site.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-afterdone-reads">What Afterdone reads</h2>
+<p>During a check, Afterdone reads the finished issue (summary, type, status, resolution, fix versions, description, the 5 most recent comments, and links), the summaries of up to 20 finished child issues of an Epic, and the text of up to 5 related Confluence pages. This content is used for the comparison and is not stored in full.</p>
+<h2 id="what-afterdone-stores">What Afterdone stores</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>What's in it</th>
+<th>Kept for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Findings</strong></td>
+<td>Issue key, summary, and status; page ID, title, link, and version; release name if any; up to 5 conflicting sentences, each with its Jira evidence, explanation, and severity; when it was checked; dismissed or open; a fingerprint used to skip unchanged content</td>
+<td>180 days, unless deleted sooner</td>
+</tr>
+<tr>
+<td><strong>Monthly usage</strong></td>
+<td>Counts only: checks, tokens, skipped and failed checks</td>
+<td>1 year</td>
+</tr>
+<tr>
+<td><strong>Last error</strong></td>
+<td>Time, issue key and page ID, short technical reason (never page text)</td>
+<td>30 days</td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td>Automatic checks on/off, emails on/off, monthly limit</td>
+<td>Until changed or uninstalled</td>
+</tr>
+<tr>
+<td><strong>Technical records</strong></td>
+<td>Short-lived markers that prevent duplicate work</td>
+<td>1 to 7 days</td>
+</tr>
+</tbody>
+</table></div>
+<p>Afterdone does <strong>not</strong> store full page text, issue descriptions or comments, Atlassian account IDs, email addresses, or user profiles. Because findings quote sentences your team wrote, a quote or summary can contain a person's name if one was written there. That's why admins can delete findings at any time.</p>
+<h2 id="who-can-see-what">Who can see what</h2>
+<ul>
+<li>Only Jira administrators can open the Drift Report and Settings.</li>
+<li>Each admin sees only the pages and issues they have permission to view. Everything else is hidden. Afterdone checks this with the admin's own permissions every time the report opens.</li>
+<li>Emails go only to the reporter and assignee of the finished issue and contain no page content. <a href="/docs/how-it-works/#what-the-email-contains">What's in the email</a>.</li>
+</ul>
+<h2 id="ai-processing">AI processing</h2>
+<p>To compare an issue with a page, Afterdone sends the issue details (up to about 6,000 characters) and the relevant page text (up to about 16,000 characters) to Claude Haiku through Atlassian's Forge LLMs API. Afterdone does not send your content to any outside AI provider and does not use it to train models.</p>
+<h2 id="logs">Logs</h2>
+<p>Technical logs contain only issue keys, page IDs, counts, and HTTP status codes. They never contain page text, issue descriptions, names, or email addresses. Logs stay in Atlassian's Forge logging and follow Atlassian's rules for app log access.</p>
+<h2 id="deleting-data">Deleting data</h2>
+<ul>
+<li><strong>One finding:</strong> in the Drift Report, click <strong>Delete</strong> on its row, then <strong>Confirm delete</strong>.</li>
+<li><strong>All findings:</strong> in Settings, click <strong>Delete all stored findings</strong>, then <strong>Confirm delete all</strong>.</li>
+<li><strong>Automatically:</strong> findings expire after 180 days. If a page or issue is deleted, or the page is no longer visible to the app, the matching finding is deleted at the next check.</li>
+<li><strong>Uninstall:</strong> Atlassian deletes the app's Forge storage for your site after uninstall, according to its Forge data retention rules. Afterdone keeps no copy elsewhere.</li>
+</ul>
+<p>For a data request, email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

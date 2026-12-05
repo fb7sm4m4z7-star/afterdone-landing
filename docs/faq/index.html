@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Afterdone Docs</title>
+<meta name="description" content="Answers to common questions about Afterdone permissions, data, AI, cost, visibility, emails, and uninstalling.">
+<link rel="canonical" href="https://getafterdone.com/docs/faq/">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap docs-layout">
+<nav class="docs-nav" aria-label="Docs">
+<p>Docs</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/drift-report/">Drift Report</a></li>
+<li><a href="/docs/settings/">Settings</a></li>
+<li><a href="/docs/how-it-works/">How it works</a></li>
+<li><a href="/docs/faq/" aria-current="page">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/data-and-privacy/">Data &amp; privacy</a></li>
+</ul>
+</nav>
+<article>
+<h1 id="frequently-asked-questions">Frequently asked questions</h1>
+<p class="meta">Last updated: December 5, 2026</p>
+<h2 id="before-you-install">Before you install</h2>
+<h3 id="what-problem-does-afterdone-solve">What problem does Afterdone solve?</h3>
+<p>When work in Jira is finished, the Confluence pages about it often still describe the old plan. People and Rovo keep repeating the old answer. Afterdone checks those pages when the work reaches Done and shows you the exact sentences to fix. It looks for contradictions with finished work, not just pages that are old.</p>
+<h3 id="does-afterdone-edit-our-pages-or-issues">Does Afterdone edit our pages or issues?</h3>
+<p>No. Afterdone only reads and reports. It cannot edit Confluence pages, and in Jira it only asks Jira to send a notification email. It never creates, edits, transitions, or comments on issues.</p>
+<h3 id="what-do-we-need-to-use-it">What do we need to use it?</h3>
+<p>Jira Cloud and Confluence Cloud on the same Atlassian site, a Jira administrator to install it, and an active subscription or trial from the Atlassian Marketplace. Data Center and Server are not supported.</p>
+<h3 id="which-permissions-does-it-ask-for-and-why">Which permissions does it ask for, and why?</h3>
+<p>Five, each the minimum needed. See the <a href="/docs/data-and-privacy/#permissions">permissions table</a> for what each one is used for. The one people ask about is <code>write:jira-work</code>: Afterdone uses it only to ask Jira to email the reporter and assignee. It never changes issues.</p>
+<h3 id="does-any-of-our-data-leave-atlassian">Does any of our data leave Atlassian?</h3>
+<p>No. Afterdone is built on Atlassian Forge and qualifies for <strong>Runs on Atlassian</strong>: no outside servers, no outbound network access, no analytics or tracking. Processing, storage, and the AI comparison all run on Atlassian's platform.</p>
+<h3 id="which-ai-model-does-it-use-is-our-data-used-for-training">Which AI model does it use? Is our data used for training?</h3>
+<p>Claude Haiku, provided by Atlassian through the Forge LLMs API. Afterdone does not call any AI provider directly, and your content is not used to train models. For how Atlassian handles Forge LLM requests, see Atlassian's Forge documentation.</p>
+<h3 id="do-we-need-our-own-ai-key-or-pay-for-ai-separately">Do we need our own AI key or pay for AI separately?</h3>
+<p>No key is needed. AI usage is included in the app and bounded by a monthly limit of up to 300 checks per site. Your subscription is handled by the Atlassian Marketplace. Afterdone does not use your Rovo credits.</p>
+<h2 id="using-afterdone">Using Afterdone</h2>
+<h3 id="who-can-see-the-findings">Who can see the findings?</h3>
+<p>Only Jira administrators can open the Drift Report and Settings. On top of that, each admin only sees the pages and issues they personally have permission to view. Everything else shows as hidden.</p>
+<h3 id="why-did-atlassian-ask-me-to-allow-access">Why did Atlassian ask me to "Allow access"?</h3>
+<p>The Drift Report checks your own permissions before showing a page or issue, so you never see content you couldn't open yourself. Atlassian asks each admin once to allow this.</p>
+<h3 id="who-gets-emails-and-whats-in-them">Who gets emails, and what's in them?</h3>
+<p>The reporter and assignee of the finished issue, if emails are on and the check was automatic. The email names the issue, says how many sentences may be outdated, and links to the page by its ID. It never includes the page title or any page text. <a href="/docs/how-it-works/#what-the-email-contains">More about the email</a>.</p>
+<h3 id="can-i-turn-off-emails-or-pause-the-app">Can I turn off emails or pause the app?</h3>
+<p>Yes, both in <a href="/docs/settings/">Settings</a>. With automatic checks off, you can still run checks by hand.</p>
+<h3 id="does-it-work-with-our-custom-workflow">Does it work with our custom workflow?</h3>
+<p>Yes. Any status in Jira's <strong>Done</strong> status category starts a check, whatever it's called. Epics are supported, including their finished child issues, and so are version releases.</p>
+<h3 id="which-pages-does-it-check">Which pages does it check?</h3>
+<p>Pages linked from the issue first, then pages that mention the issue key, up to 5 per issue. <a href="/docs/how-it-works/#3-afterdone-finds-the-related-pages">Details</a>.</p>
+<h3 id="what-counts-toward-the-monthly-limit">What counts toward the monthly limit?</h3>
+<p>Each page compared with an issue by the AI is one check. Checks on content that hasn't changed are skipped and don't count. The limit resets on the 1st of each month (UTC) and can be set from 0 to 300 in Settings.</p>
+<h3 id="how-accurate-is-it">How accurate is it?</h3>
+<p>Afterdone only keeps sentences that really appear on the page, and it ignores style and missing details. The explanation is written by an AI model, so treat each finding as a suggestion for someone who knows the work. If you see a finding that's clearly wrong, dismiss it, and we'd love to hear about it by email.</p>
+<h3 id="does-it-support-pages-in-other-languages">Does it support pages in other languages?</h3>
+<p>The app interface and emails are in English. Comparisons may work on pages written in other languages, but we test in English. Let us know how it goes.</p>
+<h2 id="data-and-uninstalling">Data and uninstalling</h2>
+<h3 id="what-does-afterdone-store-and-for-how-long">What does Afterdone store, and for how long?</h3>
+<p>For each page with a check, it stores the page and issue reference, the conflicting sentences, the evidence, and the explanation, for 180 days. It also keeps monthly usage counts and your settings. It doesn't store full page text, issue descriptions, or anyone's email address. <a href="/docs/data-and-privacy/#what-afterdone-stores">Full list</a>.</p>
+<h3 id="how-do-we-delete-our-data">How do we delete our data?</h3>
+<p>Delete single findings in the Drift Report, or everything at once in Settings with <strong>Delete all stored findings</strong>. Findings also expire automatically after 180 days.</p>
+<h3 id="what-happens-when-we-uninstall">What happens when we uninstall?</h3>
+<p>Checks stop immediately. The app's stored data lives in Atlassian's Forge storage for your site, which Atlassian deletes after uninstall according to its Forge data retention rules. Afterdone keeps no copy anywhere else.</p>
+<h3 id="how-do-we-get-help">How do we get help?</h3>
+<p>Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days, Monday to Friday. Support is by email only.</p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

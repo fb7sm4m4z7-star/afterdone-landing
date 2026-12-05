@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | Afterdone Docs</title>
+<meta name="description" content="Pause automatic checks, turn reporter and assignee emails on or off, set the monthly AI check limit, and delete stored findings.">
+<link rel="canonical" href="https://getafterdone.com/docs/settings/">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap docs-layout">
+<nav class="docs-nav" aria-label="Docs">
+<p>Docs</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/drift-report/">Drift Report</a></li>
+<li><a href="/docs/settings/" aria-current="page">Settings</a></li>
+<li><a href="/docs/how-it-works/">How it works</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/data-and-privacy/">Data &amp; privacy</a></li>
+</ul>
+</nav>
+<article>
+<h1 id="settings">Settings</h1>
+<p class="meta">Last updated: December 5, 2026</p>
+<p>Open <strong>Afterdone - Settings</strong> from Jira <strong>Settings &gt; Apps &gt; Manage apps</strong>: expand <strong>Afterdone</strong> and click <strong>Configure</strong>. It is also listed under <strong>Apps</strong> in the Jira settings sidebar. Only Jira administrators can open it.</p>
+<p>Change what you need and click <strong>Save</strong>. The new values apply to the next check.</p>
+<h2 id="automatic-checks">Automatic checks</h2>
+<p><strong>Check pages automatically when issues reach Done or a version is released.</strong> On by default.</p>
+<p>Turn it off to pause Afterdone, for example during a big migration or a bulk workflow cleanup. While it's off, Done transitions and version releases are ignored. Manual checks from the Drift Report still work.</p>
+<h2 id="emails-to-reporter-and-assignee">Emails to reporter and assignee</h2>
+<p><strong>Email the reporter and assignee when their Done issue makes a page outdated.</strong> On by default.</p>
+<p>When an automatic check finds new conflicts, Afterdone asks Jira to email the issue's reporter and assignee. Watchers and voters are not emailed.</p>
+<ul>
+<li>Jira sends the email, so each person's Jira notification preferences apply.</li>
+<li>One email per page, and only for conflicts that haven't been emailed before.</li>
+<li>Manual checks never send emails.</li>
+<li>The email contains no page content: no title, no quoted sentences, no explanation. It names the issue, says how many sentences may be outdated, and links to the page by its ID. Confluence decides whether the reader can open it. Full details stay in the Drift Report.</li>
+</ul>
+<p>Turn it off if you prefer to review everything in the Drift Report first.</p>
+<h2 id="monthly-ai-check-limit">Monthly AI check limit</h2>
+<p><strong>Maximum AI checks per month (0 to 300).</strong> Default: 300.</p>
+<p>One check is one Confluence page compared with one Jira issue by the AI model. Checks on an issue and page that haven't changed since the last check are skipped and don't count.</p>
+<ul>
+<li>The count resets on the 1st of each month (UTC).</li>
+<li>The limit includes manual checks.</li>
+<li>Set it to <code>0</code> to stop all new AI checks while keeping existing findings visible.</li>
+<li>300 is the current maximum per site. If your team needs more, email us.</li>
+</ul>
+<p>Current usage is shown under the field and at the bottom of the Drift Report.</p>
+<h2 id="delete-data">Delete data</h2>
+<p>Under <strong>Data retention and deletion</strong>:</p>
+<ul>
+<li>Findings are deleted automatically 180 days after the check.</li>
+<li><strong>Delete all stored findings</strong> permanently removes every finding for your site. Click it, read the warning, then click <strong>Confirm delete all</strong>. Your settings and the monthly usage counters are kept.</li>
+</ul>
+<p>To delete a single finding, use <strong>Delete</strong> on its row in the <a href="/docs/drift-report/#what-to-do-with-a-finding">Drift Report</a>. For everything Afterdone stores, see <a href="/docs/data-and-privacy/">Data, privacy, and permissions</a>.</p>
+<p>Questions? Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>
