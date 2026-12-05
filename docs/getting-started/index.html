@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | Afterdone Docs</title>
+<meta name="description" content="Install Afterdone, connect Confluence, find the admin pages, and run your first drift check in five minutes.">
+<link rel="canonical" href="https://getafterdone.com/docs/getting-started/">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap docs-layout">
+<nav class="docs-nav" aria-label="Docs">
+<p>Docs</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/" aria-current="page">Getting started</a></li>
+<li><a href="/docs/drift-report/">Drift Report</a></li>
+<li><a href="/docs/settings/">Settings</a></li>
+<li><a href="/docs/how-it-works/">How it works</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/data-and-privacy/">Data &amp; privacy</a></li>
+</ul>
+</nav>
+<article>
+<h1 id="getting-started">Getting started</h1>
+<p class="meta">Last updated: December 5, 2026</p>
+<p>Afterdone checks your Confluence pages when Jira work reaches Done, and flags the sentences that now contradict what shipped. This guide takes about five minutes.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Jira Cloud and Confluence Cloud on the same Atlassian site.</strong> Afterdone is installed in Jira. It needs Confluence on the same site to search and read pages.</li>
+<li><strong>A Jira administrator</strong> to install the app. Only Jira administrators can open the Afterdone pages.</li>
+<li><strong>An active subscription or trial</strong> from the Atlassian Marketplace. Without one, checks are paused (see <a href="/docs/troubleshooting/#no-active-license">Troubleshooting</a>).</li>
+</ul>
+<h2 id="1-install-the-app">1. Install the app</h2>
+<ol>
+<li>In Jira, open <strong>Settings (gear icon) &gt; Apps</strong>, search the Marketplace for <strong>Afterdone</strong>, and start the install (or start from the app's page on the Atlassian Marketplace).</li>
+<li>Review the permissions Atlassian shows you. Each one is explained on <a href="/docs/data-and-privacy/#permissions">Data, privacy, and permissions</a>.</li>
+<li>Make sure Afterdone is also available in <strong>Confluence</strong> on the same site. If the Drift Report later shows <strong>Confluence is not connected</strong>, open <strong>Confluence settings &gt; Apps</strong> and add Afterdone there, then refresh the report.</li>
+</ol>
+<p>There are no API keys to create and nothing to configure. Automatic checks and emails are on by default, with a limit of 300 AI checks per month.</p>
+<h2 id="2-find-the-afterdone-pages">2. Find the Afterdone pages</h2>
+<p>Both pages are in Jira administration:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Where to find it</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Afterdone - Drift Report</strong></td>
+<td>Jira <strong>Settings &gt; Apps</strong>, then <strong>Afterdone - Drift Report</strong> in the left sidebar</td>
+<td>See findings, run a check, review monthly usage</td>
+</tr>
+<tr>
+<td><strong>Afterdone - Settings</strong></td>
+<td>Jira <strong>Settings &gt; Apps &gt; Manage apps</strong>, expand <strong>Afterdone</strong>, click <strong>Configure</strong> (also listed in the sidebar)</td>
+<td>Pause checks, turn emails off, set the monthly limit, delete data</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first time you open the Drift Report, Atlassian may ask you to <strong>Allow access</strong>. Afterdone uses your own permissions to hide any page or issue you are not allowed to see. Click <strong>Allow access</strong> once and the report loads.</p>
+<h2 id="3-tell-afterdone-which-pages-belong-to-an-issue">3. Tell Afterdone which pages belong to an issue</h2>
+<p>Afterdone finds pages in two ways. You don't have to change how your team works, but either habit makes results better:</p>
+<ul>
+<li><strong>Link the page from the Jira issue.</strong> In the issue, use <strong>Link &gt; Confluence page</strong> (or paste the page link as a web link). Afterdone reads these links first.</li>
+<li><strong>Mention the issue key on the page.</strong> If a Confluence page contains the key, for example <code>PROJ-123</code>, Afterdone finds it with a Confluence search. Type the key as plain text, for example in a "Related work" line.</li>
+</ul>
+<p>Afterdone checks up to 5 pages per issue.</p>
+<h2 id="4-run-your-first-check-5-minutes">4. Run your first check (5 minutes)</h2>
+<ol>
+<li>
+<p><strong>Create a test page</strong> in Confluence, for example "Export API guide", with this sentence:</p>
+<p><code>The export endpoint is limited to 100 requests per minute.</code></p>
+</li>
+<li>
+<p><strong>Create a test issue</strong> in Jira, for example "Raise export rate limit", with this description:</p>
+<p><code>Delivered: the export endpoint limit is now 500 requests per minute.</code></p>
+</li>
+<li>
+<p><strong>Connect them.</strong> Link the page from the issue (<strong>Link &gt; Confluence page</strong>), or type the issue key on the page and publish it.</p>
+</li>
+<li>
+<p><strong>Move the issue to Done.</strong> Or, in the Drift Report, type the issue key under <strong>Run a check now</strong> and click <strong>Check issue</strong>.</p>
+</li>
+<li>
+<p><strong>Wait about a minute</strong>, then click <strong>Refresh</strong> in the Drift Report. You should see a row with:</p>
+<ul>
+<li><strong>Page says:</strong> "The export endpoint is limited to 100 requests per minute."</li>
+<li><strong>Jira says:</strong> the limit is now 500 requests per minute.</li>
+<li><strong>Severity:</strong> usually <strong>high</strong>, because a reader would act on the wrong number.</li>
+</ul>
+</li>
+</ol>
+<p>When you're done testing, click <strong>Delete</strong> on the row to remove the stored finding. Then fix the sentence on the page, which is the whole point.</p>
+<div class="box">
+<p><strong>Tip:</strong> manual checks never send emails. To see the email your teammates receive, move a test issue to Done instead (with emails turned on in Settings).</p>
+</div>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="/docs/drift-report/">Using the Drift Report</a></li>
+<li><a href="/docs/settings/">Settings</a></li>
+<li><a href="/docs/how-it-works/">How it works</a></li>
+</ul>
+<p>Questions? Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

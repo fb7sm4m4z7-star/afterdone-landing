@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using the Drift Report | Afterdone Docs</title>
+<meta name="description" content="Read Afterdone findings, fix outdated Confluence pages, dismiss or delete results, run checks on demand, and track monthly usage.">
+<link rel="canonical" href="https://getafterdone.com/docs/drift-report/">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap docs-layout">
+<nav class="docs-nav" aria-label="Docs">
+<p>Docs</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/drift-report/" aria-current="page">Drift Report</a></li>
+<li><a href="/docs/settings/">Settings</a></li>
+<li><a href="/docs/how-it-works/">How it works</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/data-and-privacy/">Data &amp; privacy</a></li>
+</ul>
+</nav>
+<article>
+<h1 id="using-the-drift-report">Using the Drift Report</h1>
+<p class="meta">Last updated: December 5, 2026</p>
+<p><strong>Afterdone - Drift Report</strong> is where every finding lands. Open it from Jira <strong>Settings &gt; Apps &gt; Afterdone - Drift Report</strong>. Only Jira administrators can open it.</p>
+<h2 id="reading-a-finding">Reading a finding</h2>
+<p>Each row is one sentence on a Confluence page that contradicts finished Jira work.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Severity</strong></td>
+<td><strong>high</strong>: readers would act on wrong information. <strong>medium</strong>: misleading. <strong>low</strong>: minor or outdated wording.</td>
+</tr>
+<tr>
+<td><strong>Page</strong></td>
+<td>The Confluence page title. Click it to open the page in a new tab.</td>
+</tr>
+<tr>
+<td><strong>Page says</strong></td>
+<td>The sentence, copied word for word from the page.</td>
+</tr>
+<tr>
+<td><strong>Jira says</strong></td>
+<td>The issue key and the evidence from the issue, its comments, or its finished child issues.</td>
+</tr>
+<tr>
+<td><strong>Why it conflicts</strong></td>
+<td>A one-line explanation of what no longer matches.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A page can have up to 5 conflicting sentences per issue. Above the table you see how many pages have conflicts and how many page checks are stored. The report shows up to 100 stored page checks.</p>
+<div class="box">
+<p><strong>Findings are suggestions.</strong> Afterdone only keeps sentences that really appear on the page, but the explanation comes from an AI model and can miss nuance. A person who knows the work should make the final call.</p>
+</div>
+<h2 id="what-to-do-with-a-finding">What to do with a finding</h2>
+<ul>
+<li><strong>Fix the page.</strong> Open the page, update the sentence, and publish. The next time the issue is checked, Afterdone sees the new page version and checks it again.</li>
+<li><strong>Dismiss.</strong> Hides the finding from the default view, for example when the sentence is intentionally historical. Click <strong>Show dismissed</strong> to see dismissed findings again, and <strong>Reopen</strong> to bring one back. If a later check finds different sentences on the same page, the finding reopens on its own.</li>
+<li><strong>Delete.</strong> Permanently removes the stored finding. Click <strong>Delete</strong>, then <strong>Confirm delete</strong>. To delete everything at once, use <a href="/docs/settings/#delete-data">Settings</a>.</li>
+</ul>
+<p>Afterdone never edits the page for you. Your team stays in control of the wording.</p>
+<h2 id="run-a-check-now">Run a check now</h2>
+<p>Under <strong>Run a check now</strong>, type an issue key such as <code>PROJ-123</code> and click <strong>Check issue</strong>. Wait about a minute and click <strong>Refresh</strong>.</p>
+<p>Manual checks:</p>
+<ul>
+<li>work on any issue, even one that isn't Done yet;</li>
+<li>work even when automatic checks are paused in Settings;</li>
+<li>never send emails;</li>
+<li>skip pages that haven't changed since the last check, so checking twice in a row costs nothing.</li>
+</ul>
+<h2 id="pages-or-issues-you-cant-see">Pages or issues you can't see</h2>
+<p>Afterdone checks pages with its own app identity, but it shows you only what <strong>you</strong> are allowed to read. When you open the report, Afterdone asks Confluence and Jira which of the pages and issues you can view, using your own permissions.</p>
+<ul>
+<li>If you can't view the page, the title shows as <strong>Restricted page</strong> and the quoted text shows as "Hidden: you do not have permission to view this content."</li>
+<li>If you can't view the issue, the Jira evidence and summary are hidden the same way.</li>
+</ul>
+<p>Ask someone with access to the space or project to review those findings.</p>
+<h2 id="banners-you-might-see">Banners you might see</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Banner</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confluence is not connected</strong></td>
+<td>Afterdone can't search Confluence on this site. Add the app in <strong>Confluence settings &gt; Apps</strong> and refresh.</td>
+</tr>
+<tr>
+<td><strong>Automatic checks are paused</strong></td>
+<td>Someone turned off automatic checks in Settings. Manual checks still work.</td>
+</tr>
+<tr>
+<td><strong>Monthly check limit reached</strong></td>
+<td>This month's AI checks are used up. They resume on the 1st (UTC), or raise the limit in Settings.</td>
+</tr>
+<tr>
+<td><strong>No active license</strong></td>
+<td>The subscription isn't active. Checks are paused, but you can still view and delete findings.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each one is covered in <a href="/docs/troubleshooting/">Troubleshooting</a>.</p>
+<h2 id="usage-this-month">Usage this month</h2>
+<p>The bottom of the report shows this month's numbers (calendar month, UTC):</p>
+<ul>
+<li><strong>LLM checks:</strong> AI comparisons used, out of your monthly limit. One check is one page compared with one issue.</li>
+<li><strong>Tokens in/out:</strong> how much text was sent to and returned by the model.</li>
+<li><strong>Skipped (unchanged):</strong> checks avoided because neither the issue nor the page changed. These are free.</li>
+<li><strong>Skipped (cap):</strong> checks not run because the monthly limit was reached.</li>
+<li><strong>Failed:</strong> checks that stopped after retries.</li>
+<li><strong>Emails:</strong> whether emails are on or off.</li>
+<li><strong>Est. LLM credits:</strong> an estimate of AI usage based on Atlassian's published Forge LLM rates. This is shown for transparency; it is not a bill.</li>
+</ul>
+<p>If a check failed, a <strong>Last error</strong> line shows when, which issue and page, and a short technical reason. See <a href="/docs/troubleshooting/#last-error">Troubleshooting</a>.</p>
+<p>Questions? Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

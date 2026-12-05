@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Afterdone Docs</title>
+<meta name="description" content="What starts an Afterdone check, which Confluence pages it reads, how the AI comparison works, what counts as a conflict, and who gets emailed.">
+<link rel="canonical" href="https://getafterdone.com/docs/how-it-works/">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap docs-layout">
+<nav class="docs-nav" aria-label="Docs">
+<p>Docs</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/drift-report/">Drift Report</a></li>
+<li><a href="/docs/settings/">Settings</a></li>
+<li><a href="/docs/how-it-works/" aria-current="page">How it works</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/data-and-privacy/">Data &amp; privacy</a></li>
+</ul>
+</nav>
+<article>
+<h1 id="how-it-works">How it works</h1>
+<p class="meta">Last updated: December 5, 2026</p>
+<p>Afterdone runs in the background on Atlassian Forge. It never slows down a Jira transition or a release, and it never changes your content.</p>
+<h2 id="1-something-reaches-done">1. Something reaches Done</h2>
+<p>A check starts in one of three ways:</p>
+<ul>
+<li><strong>An issue or Epic moves to Done.</strong> Any status in Jira's <strong>Done</strong> status category counts, so custom statuses such as Closed, Resolved, or Shipped work too, as long as they are in that (green) category.</li>
+<li><strong>A Jira version is released.</strong> Afterdone checks the finished issues in that version, up to 50 per release.</li>
+<li><strong>An admin clicks Check issue</strong> in the <a href="/docs/drift-report/#run-a-check-now">Drift Report</a>.</li>
+</ul>
+<p>Automatic checks only run while they are turned on in <a href="/docs/settings/">Settings</a> and the subscription is active. If an issue is moved back out of Done before the check runs, Afterdone skips it.</p>
+<h2 id="2-afterdone-reads-the-issue">2. Afterdone reads the issue</h2>
+<p>Afterdone reads what the team says was decided or delivered: the summary, type, final status and resolution, fix versions, description, and the 5 most recent comments.</p>
+<p>For an <strong>Epic</strong>, it also reads the keys and summaries of up to 20 child issues that are Done, so the check reflects everything the Epic delivered.</p>
+<h2 id="3-afterdone-finds-the-related-pages">3. Afterdone finds the related pages</h2>
+<p>Up to 5 Confluence pages per issue, in this order:</p>
+<ol>
+<li><strong>Pages linked from the issue</strong> (Confluence page links and web links that point to a Confluence page).</li>
+<li><strong>Pages that mention the issue key</strong>, found with a Confluence search.</li>
+</ol>
+<p>Afterdone can only read pages its app identity is allowed to view. Pages in spaces or with restrictions that block the app are skipped.</p>
+<h2 id="4-the-ai-compares-one-page-with-one-issue">4. The AI compares one page with one issue</h2>
+<p>For each issue and page pair, Afterdone sends the issue details and the page text to <strong>Claude Haiku</strong> through <strong>Atlassian's Forge LLMs API</strong>. The request stays on Atlassian's platform.</p>
+<ul>
+<li>Long pages are trimmed to the most relevant parts: the opening of the page plus the paragraphs that share the most words with the issue (about 16,000 characters in total). Very long issues are trimmed to about 6,000 characters.</li>
+<li>If neither the issue nor the page changed since the last check, Afterdone skips the AI call. This saves your monthly limit and keeps results stable.</li>
+<li>Each AI check counts toward the <a href="/docs/settings/#monthly-ai-check-limit">monthly limit</a>, which is reserved before the call so it can't be exceeded.</li>
+</ul>
+<h2 id="5-what-counts-as-a-conflict">5. What counts as a conflict</h2>
+<p>A conflict is a sentence on the page that is now <strong>wrong</strong> given what the finished issue says: a different behavior, number, scope, owner, date, status, or decision.</p>
+<p>Afterdone does <strong>not</strong> flag missing details, writing style, or topics the issue doesn't talk about. Most pages have no conflicts, and that's the expected result.</p>
+<p>Every conflict has a severity:</p>
+<ul>
+<li><strong>high:</strong> readers (or Rovo) would act on wrong information;</li>
+<li><strong>medium:</strong> the sentence is misleading;</li>
+<li><strong>low:</strong> minor or outdated wording.</li>
+</ul>
+<p><strong>Quote check.</strong> The AI must copy the sentence word for word. Before saving, Afterdone checks that the sentence really appears on the page and drops any that don't. If the AI answer can't be read, the check is treated as "no conflicts".</p>
+<h2 id="6-results-and-notifications">6. Results and notifications</h2>
+<ul>
+<li>The finding is saved in your site's Forge storage and shown in the <a href="/docs/drift-report/">Drift Report</a>.</li>
+<li>If emails are on and the check was automatic, Jira emails the issue's <strong>reporter and assignee</strong> about conflicts they haven't been told about yet.</li>
+</ul>
+<h3 id="what-the-email-contains">What the email contains</h3>
+<ul>
+<li>The issue key and summary, which the recipients can already see in Jira.</li>
+<li>How many sentences on a linked page may be outdated.</li>
+<li>A link to the page by its ID. Confluence decides whether the reader can open it.</li>
+<li>A note that Jira admins can see the details in the Drift Report.</li>
+</ul>
+<h3 id="what-the-email-never-contains">What the email never contains</h3>
+<ul>
+<li>The page title or space.</li>
+<li>Any sentence from the page.</li>
+<li>The Jira evidence or the AI explanation.</li>
+</ul>
+<p>This is on purpose: the reporter or assignee may not have access to the page, so the email can't leak its content. Afterdone never reads or stores anyone's email address. Jira picks the recipients and applies their notification settings.</p>
+<h2 id="7-when-content-is-deleted-or-restricted">7. When content is deleted or restricted</h2>
+<ul>
+<li>If a later check finds that the page was deleted or is no longer visible to the app, or that the issue was deleted, Afterdone deletes the stored finding for that pair.</li>
+<li>In the Drift Report, each admin sees only the pages and issues they can view. Everything else is hidden. See <a href="/docs/drift-report/#pages-or-issues-you-cant-see">Pages or issues you can't see</a>.</li>
+</ul>
+<h2 id="8-retries-and-limits">8. Retries and limits</h2>
+<p>Temporary problems, such as Atlassian rate limits or a slow AI answer, are retried automatically up to 4 times over a few minutes. If a check still fails, the Drift Report shows a <strong>Last error</strong> line.</p>
+<p>Checks from one release are spread out a few seconds apart so a big release doesn't hit Atlassian rate limits all at once.</p>
+<p>Questions? Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

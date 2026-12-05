@@ -28,7 +28,8 @@ code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgrou
 .docs-nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
 .docs-nav a:hover{color:var(--ink);background:var(--paper-2)}
 .docs-nav a[aria-current]{color:var(--ink);background:var(--amber-soft);font-weight:600}
-@media (max-width:820px){.docs-layout{grid-template-columns:1fr;gap:24px}.docs-nav{position:static}}
+.docs-layout article{max-width:42em;min-width:0}
+@media (max-width:820px){.docs-layout{grid-template-columns:minmax(0,1fr);gap:20px}.docs-nav{min-width:0;position:static;border-bottom:1px solid var(--rule);padding-bottom:12px}.docs-nav p{display:none}.docs-nav ul{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}.docs-nav a{white-space:nowrap}}
 
 /* legacy markup: <header><div class="wrap"><a class="logo">…<nav>… and plain <footer> */
 body>header:not(.site-header){border-bottom:1px solid var(--rule)}

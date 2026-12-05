@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting | Afterdone Docs</title>
+<meta name="description" content="Fix common Afterdone issues - no findings, Confluence not connected, monthly limit reached, Last error, license, missing emails, hidden content.">
+<link rel="canonical" href="https://getafterdone.com/docs/troubleshooting/">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap docs-layout">
+<nav class="docs-nav" aria-label="Docs">
+<p>Docs</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/drift-report/">Drift Report</a></li>
+<li><a href="/docs/settings/">Settings</a></li>
+<li><a href="/docs/how-it-works/">How it works</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/" aria-current="page">Troubleshooting</a></li>
+<li><a href="/docs/data-and-privacy/">Data &amp; privacy</a></li>
+</ul>
+</nav>
+<article>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p class="meta">Last updated: December 5, 2026</p>
+<p>Each section lists the symptom, the likely cause, and the fix. If none of these match, email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a> with your site URL, the issue key, and a screenshot.</p>
+<h2 id="no-findings">No findings after an issue moved to Done</h2>
+<p><strong>Symptom:</strong> you moved an issue to Done, waited a minute, clicked <strong>Refresh</strong>, and nothing new appears.</p>
+<p><strong>Check these, in order:</strong></p>
+<ol>
+<li><strong>Was the page actually checked?</strong> Look at the line above the table: "<em>X</em> page(s) with conflicts · <em>Y</em> page check(s) stored". If <em>Y</em> went up, the check ran and found no contradiction. That is the most common result.</li>
+<li><strong>Is a page connected to the issue?</strong> Link the page from the issue (<strong>Link &gt; Confluence page</strong>) or type the issue key on the page. Then click <strong>Check issue</strong> in the Drift Report.</li>
+<li><strong>Can the app see the page?</strong> Pages in restricted spaces, or with view restrictions that exclude apps, are skipped.</li>
+<li><strong>Is the status in the Done category?</strong> In Jira workflow settings, the target status must be in the green <strong>Done</strong> category.</li>
+<li><strong>Are automatic checks on?</strong> If the report shows <strong>Automatic checks are paused</strong>, turn them on in <a href="/docs/settings/">Settings</a>.</li>
+<li><strong>Was it dismissed?</strong> Click <strong>Show dismissed</strong>.</li>
+<li><strong>Did you just install?</strong> Wait a minute after the transition, then refresh. Checks run in the background and are spaced a few seconds apart.</li>
+</ol>
+<h2 id="confluence-not-connected">"Confluence is not connected"</h2>
+<p><strong>Cause:</strong> Afterdone is installed in Jira but can't search Confluence on the same site, usually because the app isn't added to Confluence yet.</p>
+<p><strong>Fix:</strong> as a site or Confluence admin, open <strong>Confluence settings &gt; Apps</strong> and add Afterdone. Return to the Drift Report and click <strong>Refresh</strong>. Until then, only pages linked directly from issues can be found, and reading them may still fail.</p>
+<h2 id="monthly-limit">"Monthly check limit reached"</h2>
+<p><strong>Cause:</strong> this month's AI checks reached the limit set in Settings (maximum 300).</p>
+<p><strong>Fix:</strong> raise the limit in <a href="/docs/settings/#monthly-ai-check-limit">Settings</a> if it's below 300, or wait until the 1st of next month (UTC), when checks resume automatically. Existing findings stay available.</p>
+<h2 id="no-active-license">"No active license"</h2>
+<p><strong>Cause:</strong> Atlassian reports that the site's Afterdone subscription or trial isn't active. Automatic and manual checks are paused, and the <strong>Check issue</strong> button is disabled.</p>
+<p><strong>Fix:</strong> in Jira, go to <strong>Settings &gt; Apps &gt; Manage apps</strong>, find Afterdone, and start or renew the subscription. Then refresh the Drift Report. You can view and delete existing findings at any time, even without a license.</p>
+<h2 id="last-error">A "Last error" line appears</h2>
+<p><strong>Symptom:</strong> under <strong>Usage this month</strong>, a line such as <code>Last error (2026-12-04 10:15 UTC): page-check PROJ-123 x page 45678: ...</code>.</p>
+<p><strong>Cause:</strong> a check stopped after its retries. Common reasons:</p>
+<ul>
+<li><strong>HTTP 404</strong> on a manual check: the issue key doesn't exist or was mistyped. Use the full key, for example <code>PROJ-123</code>.</li>
+<li><strong>HTTP 401 or 403</strong>: the app isn't allowed to read that issue or page.</li>
+<li><strong>HTTP 429 or 5xx</strong>: Atlassian was rate-limiting or briefly unavailable, and all 4 retries failed.</li>
+</ul>
+<p><strong>Fix:</strong> correct the key or permissions, then run <strong>Check issue</strong> again. For temporary errors, wait a few minutes and retry. The line shows only the most recent error and clears itself after 30 days. If the same error keeps coming back, email us the line exactly as shown.</p>
+<h2 id="long-pages">A contradiction on a very long page wasn't flagged</h2>
+<p><strong>Cause:</strong> for long pages, Afterdone sends the opening of the page plus the paragraphs that share the most words with the issue (about 16,000 characters in total). A sentence in an unrelated section of a very long page may not be included.</p>
+<p><strong>Fix:</strong> use the same words in the issue as on the page (feature names, endpoints, settings), or split very long pages into focused ones. Smaller pages are also easier for Rovo and your readers.</p>
+<h2 id="no-email">The reporter or assignee didn't get an email</h2>
+<p><strong>Check these, in order:</strong></p>
+<ol>
+<li><strong>Was it a manual check?</strong> <strong>Check issue</strong> never sends emails. Only automatic checks do.</li>
+<li><strong>Are emails on?</strong> The Drift Report shows "emails: on" under usage. If not, turn them on in <a href="/docs/settings/#emails-to-reporter-and-assignee">Settings</a>.</li>
+<li><strong>Was this conflict already emailed?</strong> Afterdone emails only about new sentences for each page.</li>
+<li><strong>Does the issue have a reporter or assignee?</strong> An unassigned issue only notifies the reporter.</li>
+<li><strong>Jira notification settings.</strong> Jira sends the email, so the person's own email preferences and your Jira outgoing mail settings apply. Ask them to check their spam folder and <strong>Personal settings &gt; Email notifications</strong>.</li>
+</ol>
+<h2 id="hidden-content">Rows show "Restricted page" or "Hidden"</h2>
+<p><strong>Cause:</strong> you don't have permission to view that page or issue, or you haven't clicked <strong>Allow access</strong> yet. The Drift Report shows each admin only what they can open.</p>
+<p><strong>Fix:</strong> if Atlassian shows an <strong>Allow access</strong> prompt, accept it and refresh. Otherwise, ask a colleague who can view that space or project to review the finding.</p>
+<h2 id="the-drift-report-doesnt-load">The Drift Report doesn't load</h2>
+<p><strong>Fix:</strong> refresh the page after a minute. If you see an access prompt, accept it. If it still fails, email us with your site URL and the time it happened.</p>
+<p>Still stuck? Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

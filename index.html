@@ -269,7 +269,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
       <li><h3>Work closes in Jira</h3><p>An Epic or issue moves to Done. A version release works too, and you can check any issue by hand.</p></li>
       <li><h3>Afterdone finds the pages</h3><p>Confluence pages linked to the issue, or that mention its key. For an Epic, its Done child issues count too.</p></li>
       <li><h3>It compares them with what shipped</h3><p>Atlassian-hosted AI reads each page against the issue and keeps only clear contradictions.</p></li>
-      <li><h3>You get told</h3><p>The Drift Report lists each sentence with the evidence and a severity. Jira emails the issue's reporter and assignee.</p></li>
+      <li><h3>You get told</h3><p>The Drift Report lists each sentence with the evidence and a severity. Jira emails the issue's reporter and assignee a short heads-up with a link to the page.</p></li>
     </ol>
   </div>
 </section>
@@ -287,10 +287,6 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
       <figure>
         <div class="frame"><img src="/media/drift-report.jpg" width="900" height="300" loading="lazy" alt="Drift Report table: each row shows severity, the Confluence page, the sentence the page says, what Jira says, why it conflicts, and a Dismiss button"></div>
         <figcaption>The Drift Report in Jira. Fix the page, or dismiss the finding.</figcaption>
-      </figure>
-      <figure>
-        <div class="frame"><img src="/media/jira-email.jpg" width="830" height="232" loading="lazy" alt="Jira email: AT-4 reached Done, and Afterdone found 2 sentences on the Password reset guide page that no longer match it"></div>
-        <figcaption>The email Jira sends to the issue's reporter and assignee.</figcaption>
       </figure>
     </div>
   </div>
@@ -368,7 +364,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
       <details><summary>Does my content leave Atlassian?</summary><p>No. Afterdone runs on Atlassian Forge. Page text, issues and findings are processed and stored on Atlassian's infrastructure, and the AI model is hosted by Atlassian too.</p></details>
       <details><summary>Which pages does it check?</summary><p>Confluence pages linked to the issue, and pages that mention the issue key in their text, up to 5 pages per issue. Tip: link the spec, runbook or guide to the Epic so Afterdone knows where to look.</p></details>
       <details><summary>Will it change my pages?</summary><p>Never. Afterdone only reads pages and reports what it finds. Your team decides what to fix.</p></details>
-      <details><summary>Who gets notified?</summary><p>When a check finds new conflicts, Jira emails the issue's reporter and assignee. Admins see every finding in the Drift Report.</p></details>
+      <details><summary>Who gets notified?</summary><p>When a check finds new conflicts, Jira emails the issue's reporter and assignee with the issue and a link to the page. The email never quotes page text. Admins see every finding, with the sentences, in the Drift Report.</p></details>
       <details><summary>How accurate is it?</summary><p>It's tuned to flag only clear contradictions, and it always shows the sentence and the Jira evidence, so you can verify a finding in seconds. Like any AI check, it can miss something or flag a sentence that's fine. Dismiss those with one click.</p></details>
       <details><summary>What is the free drift audit?</summary><p>You tell us about your setup, we pick one recently closed Epic with you, and we review up to 20 related pages by hand. You get a written report in 3 business days. It's free and you don't need to install anything.</p></details>
       <details><summary>What do I need to use it?</summary><p>Jira Cloud and Confluence Cloud on the same Atlassian site, and a Jira admin to install the app.</p></details>
