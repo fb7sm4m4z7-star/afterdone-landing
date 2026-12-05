@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterdone for support teams: catch help articles that changed with the release</title>
+<meta name="description" content="When engineering closes an Epic in Jira, the help article in Confluence can still describe the old behavior. Afterdone flags the exact sentence that stopped being true.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://getafterdone.com/support-teams/">
+<meta property="og:title" content="Afterdone for support teams: catch help articles that changed with the release">
+<meta property="og:description" content="When engineering closes an Epic in Jira, the help article in Confluence can still describe the old behavior. Afterdone flags the exact sentence that stopped being true.">
+<meta property="og:image" content="https://getafterdone.com/media/brand/hero-960x600.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getafterdone.com/support-teams/">
+<meta property="og:site_name" content="Afterdone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.hero{background:var(--navy);color:#fff;padding:64px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,66px);line-height:1.02;letter-spacing:-.025em;margin:0 0 24px}
+.hero .lead{font-size:19px;line-height:1.55;color:var(--on-navy-muted);max-width:34em;margin:0 0 30px}
+.hero .note{color:var(--on-navy-faint)}
+.ticket{background:#fff;color:var(--ink);border-radius:8px;padding:22px 24px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ticket .from{font-size:13px;color:var(--muted);margin:0 0 10px}
+.ticket p{font-family:var(--serif);font-size:19px;line-height:1.5;margin:0 0 14px}
+.ticket .art{border-top:1px solid var(--rule);padding-top:14px;font-size:14px;color:var(--muted);margin:0}
+.ticket mark{background:var(--amber-soft);color:inherit;padding:1px 2px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.cols h3{margin:0 0 8px}
+.cols p{color:var(--muted);font-size:16px;margin:0}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:28px;max-width:46em;counter-reset:s}
+.steps li{position:relative;padding-left:52px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps h3{margin:2px 0 6px}
+.steps p{color:var(--muted);margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--amber-soft);color:var(--navy);margin-left:8px;vertical-align:2px}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.status div{border:1px solid var(--rule);border-radius:12px;padding:26px;background:#fff}
+.status h3{margin:0 0 12px}
+.status ul{margin:0;padding-left:20px;color:var(--muted)}
+.status li{margin-bottom:8px}
+.final{background:var(--navy);color:#fff;padding:88px 0}
+.final h2{color:#fff;max-width:18ch}
+.final p{color:var(--on-navy-muted);font-size:19px;max-width:36em}
+.final .note{color:var(--on-navy-faint);font-size:14px}
+@media (max-width:860px){.hero-grid,.cols,.status{grid-template-columns:1fr}.hero-grid{gap:40px}}
+</style>
+</head>
+<body>
+<header class="site-header site-header--dark">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a>
+    <nav aria-label="Main"><a href="/security/">Security</a><a href="/docs/">Docs</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your support team shouldn't be the last to know what changed.</h1>
+      <p class="lead">Engineering closes an Epic in Jira. The help article in Confluence still describes the old behavior. Your agents find out from a confused customer. Afterdone flags the exact article sentence that stopped being true, the day the work ships.</p>
+      <a class="btn" href="https://tally.so/r/LDpX9y">Get a free knowledge base check</a>
+      <p class="note">Pick one recently closed Epic. We check your help articles against it by hand and send you the results within 3 business days. No install needed.</p>
+    </div>
+    <div class="ticket" aria-label="Example: a customer ticket caused by an outdated help article">
+      <p class="from">Customer ticket, 2 days after the release</p>
+      <p>"Your help center says the reset link works for 24 hours. I clicked it after lunch and it's expired."</p>
+      <p class="art">Help article: <mark>Reset links stay valid for 24 hours.</mark> The Epic that changed it to 15 minutes closed last week.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Releases move fast. Help articles don't.</h2>
+      <p>A setting moves, a limit changes, a feature is renamed or retired. Nobody tells the knowledge base owner, because nobody knows which articles are affected. Review-by-date reminders don't help: an article reviewed last month can be wrong today.</p>
+    </div>
+    <div class="cols">
+      <div><h3>Fewer "the article is wrong" tickets</h3><p>Fix help content when the change ships, not after customers follow the old steps.</p></div>
+      <div><h3>Agents who trust the knowledge base</h3><p>When articles stay current, agents link them instead of rewriting answers by hand.</p></div>
+      <div><h3>Better AI answers</h3><p>Rovo and virtual agents are only as accurate as the articles they read.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--soft">
+  <div class="wrap">
+    <div class="intro"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li><h3>Engineering closes work in Jira</h3><p>An Epic or issue moves to Done. Nothing changes in how your developers work.</p></li>
+      <li><h3>Afterdone finds the articles it touches</h3><p>Today it checks pages linked to the issue or that mention its key. <span class="tag">Early access</span> Knowledge base mode adds the spaces you choose and finds articles by topic, since help articles rarely mention Jira keys.</p></li>
+      <li><h3>It compares them with what shipped</h3><p>Atlassian-hosted AI reads each article against the Jira work and keeps only clear contradictions.</p></li>
+      <li><h3>Your team gets the exact conflict</h3><p>The Drift Report shows the sentence that's now wrong, what Jira says instead, and how serious it is. <span class="tag">Early access</span> An email heads-up to the knowledge base owner you pick.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro"><h2>What's ready, and what's coming</h2><p>We'd rather be clear than oversell.</p></div>
+    <div class="status">
+      <div>
+        <h3>Works today</h3>
+        <ul>
+          <li>Checks when a Jira issue or Epic moves to Done, or a version is released</li>
+          <li>Pages linked to the issue or that mention its key</li>
+          <li>Drift Report with the sentence, the Jira evidence and a severity</li>
+          <li>Email to the issue's reporter and assignee</li>
+          <li>Free manual knowledge base check, no install</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Knowledge base mode <span class="tag">Early access</span></h3>
+        <ul>
+          <li>Choose the Confluence spaces that hold your help articles</li>
+          <li>Find affected articles by topic, not only by Jira key</li>
+          <li>Send the heads-up to your knowledge base owner</li>
+        </ul>
+        <p class="note">We're building this with a few support teams first. Ask for early access in the form.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--soft">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Your content stays inside Atlassian</h2>
+      <p>Built on Atlassian Forge: no external servers, no data egress. Afterdone never edits, archives or deletes an article. Every finding quotes the sentence, so your knowledge base owner can verify it in seconds. Details on the <a href="/security/">Security page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>How many of your help articles are already out of date?</h2>
+    <p>Pick one Epic engineering closed recently. We'll show you which knowledge base articles contradict it. Free for the first 10 support teams.</p>
+    <a class="btn" href="https://tally.so/r/LDpX9y">Request my free check</a>
+    <p class="note">We only use your email to contact you about the check. No newsletter, no sharing.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>
