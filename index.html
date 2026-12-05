@@ -10,6 +10,10 @@
 <meta property="og:image" content="https://getafterdone.com/media/brand/hero-960x600.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d1830">
+<link rel="canonical" href="https://getafterdone.com/">
+<meta property="og:url" content="https://getafterdone.com/">
+<meta property="og:site_name" content="Afterdone">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -172,6 +176,9 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
   .scan{display:none}
 }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Afterdone", "url": "https://getafterdone.com/", "logo": "https://getafterdone.com/media/brand/logo-512.png", "email": "hello@getafterdone.com"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Afterdone", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Jira Cloud and Confluence Cloud)", "description": "When a Jira Epic or issue moves to Done, Afterdone finds the sentences on linked Confluence pages that now contradict what shipped. Runs entirely on Atlassian.", "url": "https://getafterdone.com/", "image": "https://getafterdone.com/media/brand/hero-960x600.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free for up to 10 users, then $1.50 per user per month"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my content leave Atlassian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Afterdone runs on Atlassian Forge. Page text, issues and findings are processed and stored on Atlassian's infrastructure, and the AI model is hosted by Atlassian too."}}, {"@type": "Question", "name": "Which pages does it check?", "acceptedAnswer": {"@type": "Answer", "text": "Confluence pages linked to the issue, and pages that mention the issue key in their text, up to 5 pages per issue. Tip: link the spec, runbook or guide to the Epic so Afterdone knows where to look."}}, {"@type": "Question", "name": "Will it change my pages?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Afterdone only reads pages and reports what it finds. Your team decides what to fix."}}, {"@type": "Question", "name": "Who gets notified?", "acceptedAnswer": {"@type": "Answer", "text": "When a check finds new conflicts, Jira emails the issue's reporter and assignee with the issue and a link to the page. The email never quotes page text. Admins see every finding, with the sentences, in the Drift Report."}}, {"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "It's tuned to flag only clear contradictions, and it always shows the sentence and the Jira evidence, so you can verify a finding in seconds. Like any AI check, it can miss something or flag a sentence that's fine. Dismiss those with one click."}}, {"@type": "Question", "name": "What is the free drift audit?", "acceptedAnswer": {"@type": "Answer", "text": "You tell us about your setup, we pick one recently closed Epic with you, and we review up to 20 related pages by hand. You get a written report in 3 business days. It's free and you don't need to install anything."}}, {"@type": "Question", "name": "What do I need to use it?", "acceptedAnswer": {"@type": "Answer", "text": "Jira Cloud and Confluence Cloud on the same Atlassian site, and a Jira admin to install the app."}}]}</script>
 </head>
 <body>
 
@@ -389,7 +396,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 <footer class="site-footer">
   <div class="wrap">
     <nav aria-label="Footer">
-      <a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>
     <p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
     <p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>

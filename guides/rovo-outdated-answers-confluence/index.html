@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Rovo gives outdated answers, and how to fix the pages behind them | Afterdone</title>
+<meta name="description" content="Rovo is only as current as the Confluence pages it reads. How to trace an outdated Rovo answer back to the sentence that caused it, and how to stop it happening after every release.">
+<link rel="canonical" href="https://getafterdone.com/guides/rovo-outdated-answers-confluence/">
+<meta property="og:title" content="Why Rovo gives outdated answers, and how to fix the pages behind them | Afterdone">
+<meta property="og:description" content="Rovo is only as current as the Confluence pages it reads. How to trace an outdated Rovo answer back to the sentence that caused it, and how to stop it happening after every release.">
+<meta property="og:image" content="https://getafterdone.com/media/brand/hero-960x600.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://getafterdone.com/guides/rovo-outdated-answers-confluence/">
+<meta property="og:site_name" content="Afterdone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Why Rovo gives outdated answers, and how to fix the pages behind them","description":"How to trace an outdated Rovo answer back to the Confluence sentence that caused it, and how to prevent it after every release.","datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Organization","name":"Afterdone","url":"https://getafterdone.com/"},"publisher":{"@type":"Organization","name":"Afterdone","logo":{"@type":"ImageObject","url":"https://getafterdone.com/media/brand/logo-512.png"}},"mainEntityOfPage":"https://getafterdone.com/guides/rovo-outdated-answers-confluence/","image":"https://getafterdone.com/media/brand/hero-960x600.png"}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/"><img src="/media/brand/logo.svg" alt="" width="28" height="28">Afterdone</a><nav aria-label="Main"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/" aria-current="page">Guides</a><a href="/docs/">Docs</a></nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>Why Rovo gives outdated answers, and how to fix the pages behind them</h1>
+<p class="meta">Published December 5, 2026. About 5 minutes to read.</p>
+
+<p class="lede">When Rovo gives a confident answer that's no longer true, the AI usually isn't the problem. It read a Confluence page that says the old thing. Fixing the answer means finding that page, and the sentence in it, before the next person asks.</p>
+
+<h2>Rovo is only as current as your pages</h2>
+<p>Rovo answers from the content it can read across your Atlassian site. If a spec, runbook or how-to page still describes how a feature worked before the last release, Rovo has no way to know the page is stale. It sees a relevant, well-written page and uses it.</p>
+<p>That's why outdated answers cluster right after work ships. The Jira Epic is closed, the code is live, and the page that explains it still describes the plan.</p>
+
+<h2>Trace a wrong answer back to its source</h2>
+<ol>
+<li><strong>Open the sources.</strong> Rovo Chat shows the pages it used. Start with those, not with a search of your own.</li>
+<li><strong>Find the sentence, not just the page.</strong> Look for the specific number, name, step or limit that matches the wrong answer. Usually it's one or two sentences in an otherwise fine page.</li>
+<li><strong>Check what shipped.</strong> Find the Jira Epic or issue for that feature and read what was actually delivered, including late comments and scope changes.</li>
+<li><strong>Fix or mark the page.</strong> Update the sentence, or add a clear "Superseded by" note at the top if a newer page exists. Archive the old page if nobody needs it.</li>
+<li><strong>Look for siblings.</strong> If one page was wrong, the onboarding guide, the FAQ and the runbook for the same feature probably are too.</li>
+</ol>
+
+<h2>Prevent it after every release</h2>
+<p>Tracing answers one at a time doesn't scale: you only find the pages that someone happened to ask about and noticed were wrong. The better moment to catch drift is when the work closes, before anyone asks.</p>
+<ul>
+<li><strong>Connect pages to the work.</strong> Link specs and guides to their Epic, or mention the Epic key on the page. Then "what changed?" has a clear starting point.</li>
+<li><strong>Review linked pages at Done.</strong> Make it part of the Epic's definition of done, while the people who made the changes still remember them.</li>
+<li><strong>Retire old pages.</strong> Superseded design docs that stay at full weight keep competing with the current page.</li>
+<li><strong>Give custom agents clear instructions.</strong> If you build Rovo agents, tell them to cite their sources and to prefer the most recently updated page when two disagree.</li>
+</ul>
+
+<h2>What wrong answers cost</h2>
+<p>The obvious cost is people acting on bad information: a support agent sending old steps, an engineer using a removed endpoint. Since December 3, 2026 there's a direct one too: Rovo usage beyond your plan's included credits is billed pay-as-you-go, and a basic Rovo Chat message uses 10 credits, per Atlassian's Rovo usage limits documentation. A wrong answer often means a second question, and a second message.</p>
+
+<div class="guide-cta">
+<h2>Catch the sentence before Rovo does</h2>
+<p>Afterdone checks the Confluence pages connected to a Jira issue or Epic the moment it moves to Done, and shows the exact sentences that now contradict what shipped, with the Jira evidence next to them. It runs entirely on Atlassian, with no data leaving your site, and it never edits a page.</p>
+<p><a class="btn" href="https://tally.so/r/LDpX9y">Get a free drift audit</a> <a class="text-link" href="/">Learn more about Afterdone</a></p>
+</div>
+
+<h2>Related</h2>
+<ul>
+<li><a href="/guides/confluence-pages-outdated-after-jira-epic-done/">Why Confluence pages go out of date when a Jira Epic is done</a></li>
+<li><a href="/docs/drift-report/">Using the Drift Report</a></li>
+</ul>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>
