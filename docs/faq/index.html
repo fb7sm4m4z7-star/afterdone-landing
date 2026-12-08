@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Afterdone Docs</title>
+<meta name="description" content="Frequently asked questions about Afterdone permissions, Forge data residency, AI model, monthly caps, visibility redaction, data deletion, and uninstalling.">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Afterdone</a><nav><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap">
+<nav class="subnav" aria-label="Documentation sections">
+  <a href="/docs/">Overview</a>
+  <a href="/docs/getting-started/">Getting started</a>
+  <a href="/docs/how-it-works/">How it works</a>
+  <a href="/docs/faq/" aria-current="page">FAQ</a>
+  <a href="/docs/troubleshooting/">Troubleshooting</a>
+  <a href="/docs/data-and-privacy/">Data &amp; privacy</a>
+</nav>
+
+<h1>Frequently Asked Questions</h1>
+<p class="meta">Last updated: December 4, 2026</p>
+
+<h2>Before Installing</h2>
+
+<h3>1. What does Afterdone do, and does it ever edit our Confluence pages or Jira issues?</h3>
+<p>Afterdone detects documentation drift: when Jira work reaches Done (or a version is released), it checks linked Confluence pages and flags exact sentences on those pages that contradict what shipped. Afterdone is strictly read-and-report—it has no Confluence write scope and never edits, archives, comments on, or deletes Confluence pages or Jira issues.</p>
+
+<h3>2. What are the site requirements?</h3>
+<p>You need <strong>Jira Cloud</strong> and <strong>Confluence Cloud</strong> on the <strong>same Atlassian site</strong>, a Jira administrator to install the app and open its admin pages, and an active Afterdone license on production sites.</p>
+
+<h3>3. Which permissions (scopes) does Afterdone request, and why does it ask for <code>write:jira-work</code>?</h3>
+<p>Afterdone requests five Forge scopes and zero external network permissions:</p>
+<ul>
+  <li><code>read:jira-work</code>: Receive issue-updated and version-released events, read issue fields, latest comments, and remote links, and run JQL for Done child issues of an Epic and Done issues in a released version.</li>
+  <li><code>write:jira-work</code>: Used solely to call Jira's built-in <code>/rest/api/3/issue/{issueKey}/notify</code> endpoint so Jira can email the issue's reporter and assignee when new drift is found. Afterdone never creates, edits, transitions, or deletes Jira issues.</li>
+  <li><code>read:page:confluence</code>: Read the storage body and version number of Confluence pages linked to an issue.</li>
+  <li><code>search:confluence</code>: Run CQL searches (<code>type = page AND text ~ "&lt;KEY&gt;"</code>) to find Confluence pages that mention an issue key, and check which pages the viewing admin can read.</li>
+  <li><code>storage:app</code>: Store drift findings, cached hashes, admin settings, the last error summary, and monthly usage counters in Forge storage (KVS).</li>
+</ul>
+
+<h3>4. Where does our data live, and does any content leave Atlassian?</h3>
+<p>Your data stays inside Atlassian. Afterdone is a 100% <strong>Runs on Atlassian</strong> Forge app with no external servers, no Forge Remote endpoints, and no outbound fetch or egress permissions in <code>manifest.yml</code>. All compute, queueing, storage (Forge KVS), and AI inference (Forge LLMs) run on Atlassian infrastructure, and Forge KVS follows Atlassian's Forge data residency rules for your site.</p>
+
+<h3>5. What data does Afterdone store, and for how long?</h3>
+<p>All persistent data is stored in your site's partitioned Forge Key-Value Store (KVS):</p>
+<ul>
+  <li><strong>Drift findings (<code>finding:&lt;issueKey&gt;:&lt;pageId&gt;</code>):</strong> Issue key, summary, and status; page ID, title, URL, and version; optional version name; up to 5 conflicting page quotes, Jira evidence snippets, explanations, and severities; token counts, model ID, timestamps, review status (<code>open</code> / <code>dismissed</code>), and an irreversible <code>SHA-256</code> input hash. Deleted automatically <strong>180 days</strong> after the check (or earlier if deleted in-app or if a re-check sees HTTP <code>404</code>/<code>403</code>).</li>
+  <li><strong>Monthly usage counters (<code>usage:&lt;YYYY-MM&gt;</code>):</strong> Aggregate monthly counts of AI checks, tokens in/out, cached skips, cap skips, paused skips, malformed answers, and failures. Deleted automatically <strong>365 days</strong> after the last update in that month.</li>
+  <li><strong>Last error (<code>last-error</code>):</strong> Timestamp, step identifier, and sanitized error status (never page text or HTTP response bodies). Deleted automatically after <strong>30 days</strong>.</li>
+  <li><strong>Short operational keys:</strong> Completed queue event IDs (<code>7</code> days), recent issue discovery stamps (<code>1</code> day), and short concurrency leases (<code>1</code> day).</li>
+  <li><strong>Admin settings (<code>settings</code>):</strong> Automatic checks toggle, email toggle, and monthly check cap (<code>0</code> to <code>300</code>), kept until changed or uninstalled.</li>
+</ul>
+
+<h3>6. Does Afterdone store user email addresses, display names, or Atlassian account IDs?</h3>
+<p>Afterdone does not store Atlassian account IDs, email addresses, usernames, avatars, or user profile records, and it never queries user profile APIs. Because findings store verbatim quotes and titles written by your team in Confluence and Jira, a finding can incidentally contain a person's name if your team wrote that name in the quoted sentence, summary, or release name.</p>
+
+<h3>7. Which AI model does Afterdone use, and is our data used to train AI models?</h3>
+<p>Afterdone uses <strong>Claude Haiku</strong> provided by Atlassian through the <strong>Forge LLMs API</strong> (<code>@forge/llm</code>), automatically selecting the newest active Haiku model offered by Forge (<code>claude-haiku-5-5</code> fallback). Requests stay inside Atlassian's Forge platform—Afterdone never calls an external model provider directly and never uses your content to train any model.</p>
+
+<h3>8. Do AI checks require our own API key or incur separate per-token charges from Afterdone?</h3>
+<p>No. You do not need an external AI API key, and Afterdone does not bill you per token. Checks run through Atlassian's Forge LLMs API inside the app, bounded by the built-in monthly cap (up to <strong>300</strong> AI checks per site per month). Subscription details for the app itself are managed through your Atlassian Marketplace listing.</p>
+
+<h2>Using and Managing Afterdone</h2>
+
+<h3>9. What counts toward the monthly check cap?</h3>
+<p>One check equals <strong>one Confluence page compared with one Jira issue</strong> by the AI model. If neither the Jira issue brief nor the Confluence page version has changed since the last check, Afterdone matches the stored <code>SHA-256</code> hash and skips the AI call (<code>skipped (unchanged)</code>), using <strong>zero</strong> checks from your monthly cap. Admins can set the cap anywhere between <code>0</code> and <code>300</code> in <strong>Afterdone - Settings</strong>, and the counter resets on the 1st of each calendar month (UTC).</p>
+
+<h3>10. Who can see findings in the Drift Report, and what about restricted pages or private projects?</h3>
+<p>Only <strong>Jira administrators</strong> can open <strong>Afterdone - Drift Report</strong>. In addition, every time an admin opens the report, Afterdone checks Confluence and Jira using <strong>that admin's own user permissions</strong> (<code>asUser</code>). If a finding involves a Confluence page or Jira issue that the viewing admin does not have permission to read, Afterdone redacts the restricted title, quotes, summary, evidence, and explanation on screen (<code>Restricted page</code> / <code>Hidden: you do not have permission to view this content.</code>). Up to the first 100 stored finding records are loaded in the report view.</p>
+
+<h3>11. Why did Atlassian ask me to "Allow access" when opening the Drift Report?</h3>
+<p>Because <strong>Afterdone - Drift Report</strong> runs permission checks on your behalf (<code>asUser</code>) to verify which Confluence pages and Jira issues you are allowed to read before displaying quotes, Atlassian Forge asks each admin once to grant user-context access. Until granted, or if an access check fails, Afterdone fails closed by redacting content.</p>
+
+<h3>12. Who receives drift notification emails, and can an email leak restricted Confluence text?</h3>
+<p>When automatic checks are enabled and email notifications are turned on, Jira emails only the <strong>reporter</strong> and <strong>assignee</strong> of the Done issue when new conflicting quotes are found. The email contains <strong>no Confluence page title, space key, quotes, or AI explanation</strong>—only the Jira issue key and summary, how many sentences were flagged, and an ID-only link (<code>/wiki/pages/viewpage.action?pageId=&lt;id&gt;</code>) where Confluence enforces its own view permissions. Manual checks from <strong>Run a check now</strong> never send emails.</p>
+
+<h3>13. How do I pause automatic checks or turn off notification emails?</h3>
+<p>In Jira, go to <strong>Settings &gt; Apps &gt; Manage apps</strong>, expand <strong>Afterdone</strong>, and click <strong>Configure</strong> to open <strong>Afterdone - Settings</strong>:</p>
+<ul>
+  <li>Turn off <strong>Check pages automatically when issues reach Done or a version is released</strong> to pause all automatic triggers (manual <strong>Check issue</strong> runs still work).</li>
+  <li>Turn off <strong>Email the reporter and assignee when their Done issue makes a page outdated</strong> to stop all drift emails while keeping findings in the Drift Report.</li>
+</ul>
+<p>Click <strong>Save</strong> to apply your changes.</p>
+
+<h3>14. Does Afterdone support Epics, custom Done workflow statuses, and version releases?</h3>
+<p>Yes:</p>
+<ul>
+  <li><strong>Custom Done statuses:</strong> Any Jira workflow status assigned to Jira's <strong>Done</strong> status category (<code>statusCategory = done</code>, typically green statuses such as <code>Done</code>, <code>Closed</code>, <code>Resolved</code>, or <code>Released</code>) triggers automatic checks.</li>
+  <li><strong>Epics:</strong> When an Epic is checked, Afterdone also includes the keys and summaries of up to <strong>20</strong> Done child issues of that Epic so the comparison reflects delivered child work.</li>
+  <li><strong>Version releases:</strong> Releasing a Jira version checks up to <strong>50</strong> Done issues assigned to that <code>fixVersion</code>.</li>
+</ul>
+
+<h3>15. Which Confluence pages are checked for an issue, and what are the size limits?</h3>
+<p>Afterdone checks up to <strong>5</strong> Confluence pages per issue: first any Confluence pages linked directly on the Jira issue (up to 100 remote links inspected), and then—if fewer than 5 were found—Confluence pages whose text mentions the issue key. For very large pages, Afterdone reads up to the first <strong>1.5 MB</strong> of Confluence storage XHTML (within a 5 MB raw API response limit) and selects up to <strong>16,000</strong> characters of plain text (the page opening plus the paragraphs sharing the most keywords with the Jira issue) alongside up to <strong>6,000</strong> characters from the Jira issue.</p>
+
+<h3>16. How does Afterdone prevent AI hallucinations?</h3>
+<p>The AI model is required to copy each <code>pageQuote</code> verbatim from the page. Before saving a finding, Afterdone normalizes punctuation and whitespace and verifies that every <code>pageQuote</code> (at least 8 characters, or its first 80 normalized characters) appears in the full plain text of the Confluence page. Quotes not found on the page are discarded. Even with this check, AI explanations can still misread nuance, so treat findings as suggestions for a human to review.</p>
+
+<h3>17. How do I delete stored findings?</h3>
+<p>Jira administrators have two in-app deletion options, plus automatic cleanup:</p>
+<ul>
+  <li><strong>Delete one finding:</strong> In <strong>Afterdone - Drift Report</strong>, click <strong>Delete</strong> on the finding's row and click <strong>Confirm delete</strong>.</li>
+  <li><strong>Delete all findings:</strong> In <strong>Afterdone - Settings</strong>, click <strong>Delete all stored findings</strong> under <strong>Data retention and deletion</strong>, then click <strong>Confirm delete all</strong>. This permanently deletes all stored findings and cached check hashes for your site while keeping your settings and monthly usage counters.</li>
+  <li><strong>Automatic cleanup:</strong> Stored findings expire automatically after <strong>180 days</strong> (dismissing or reopening does not reset that timer), and if a re-check sees that the Confluence page was deleted or restricted (<code>404</code>/<code>403</code>) or the Jira issue was deleted (<code>404</code>), that stored finding is deleted immediately.</li>
+</ul>
+
+<h3>18. What happens when we uninstall Afterdone?</h3>
+<p>Uninstalling Afterdone stops all triggers and access immediately. All app data lives in Atlassian Forge hosted storage (KVS), which Atlassian soft-deletes when you uninstall the app and permanently deletes according to Atlassian's Forge hosted storage retention schedule. Afterdone operates no external database and retains no copy of your Jira or Confluence content.</p>
+
+<h2>Support</h2>
+<p>Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</div></main>
+<footer><div class="wrap">
+<nav><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

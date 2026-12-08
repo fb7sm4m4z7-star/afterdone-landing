@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started | Afterdone Docs</title>
+<meta name="description" content="Install Afterdone on Jira and Confluence Cloud, locate the Drift Report and Settings admin pages, understand triggers, and run a 5-minute first test.">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Afterdone</a><nav><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap">
+<nav class="subnav" aria-label="Documentation sections">
+  <a href="/docs/">Overview</a>
+  <a href="/docs/getting-started/" aria-current="page">Getting started</a>
+  <a href="/docs/how-it-works/">How it works</a>
+  <a href="/docs/faq/">FAQ</a>
+  <a href="/docs/troubleshooting/">Troubleshooting</a>
+  <a href="/docs/data-and-privacy/">Data &amp; privacy</a>
+</nav>
+
+<h1>Getting Started with Afterdone</h1>
+<p class="meta">Last updated: December 4, 2026</p>
+
+<p>Afterdone watches Jira Cloud for issues and Epics that reach Done (or versions that are released) and checks the Confluence pages linked to them or that mention their issue key. It uses Atlassian's Forge LLMs API to flag the exact sentences on a page that now contradict what shipped in Jira, before teammates or Rovo repeat outdated answers. Everything runs on Atlassian Forge inside your Atlassian site, and Afterdone never edits your Confluence pages or Jira issues.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li><strong>Jira Cloud and Confluence Cloud on the same Atlassian site.</strong> Jira is required to install the app and view the admin pages; Confluence on the same site is required to search and read Confluence pages.</li>
+  <li><strong>Jira administrator permissions.</strong> Only Jira administrators can install the app and open <strong>Afterdone - Drift Report</strong> and <strong>Afterdone - Settings</strong>.</li>
+  <li><strong>An active Afterdone license</strong> on production installations (managed through the Atlassian Marketplace).</li>
+</ul>
+
+<h2>Install Afterdone</h2>
+<ol>
+  <li>Install <strong>Afterdone</strong> from the Atlassian Marketplace on your Atlassian site.</li>
+  <li>When prompted, connect Afterdone to <strong>both Jira and Confluence</strong> on the same site and approve the requested permissions:
+    <ul>
+      <li><code>read:jira-work</code> — receive issue and version events, read issue details, comments, and remote links, and run JQL for released versions and Epic child issues.</li>
+      <li><code>write:jira-work</code> — ask Jira to email the issue's reporter and assignee through Jira's built-in notification API when automatic checks find new conflicts (Afterdone never modifies or deletes issues).</li>
+      <li><code>read:page:confluence</code> — read the body text and version number of Confluence pages linked to an issue.</li>
+      <li><code>search:confluence</code> — run CQL searches to find Confluence pages that mention an issue key.</li>
+      <li><code>storage:app</code> — store findings, cached check hashes, settings, and monthly usage counters in Forge storage for your site.</li>
+    </ul>
+  </li>
+  <li>If Confluence was not connected during installation, <strong>Afterdone - Drift Report</strong> shows a <strong>Confluence is not connected</strong> warning. Connect Afterdone in <strong>Confluence settings &gt; Apps</strong>, then refresh the Drift Report.</li>
+  <li>For restricted Confluence spaces that you want Afterdone to check, make sure the Afterdone app user has permission to view pages in those spaces. Afterdone only reads pages that its app identity can access.</li>
+</ol>
+<p>No additional setup or external API keys are needed. Automatic checks and email notifications are enabled by default, with a default monthly cap of <strong>300</strong> AI checks per site.</p>
+
+<h2>Where to Find the Admin Pages</h2>
+<p>Both Afterdone pages are Jira administration pages visible only to Jira administrators:</p>
+<ul>
+  <li><strong>Afterdone - Drift Report:</strong> In Jira, click <strong>Settings</strong> (the gear icon in the top bar) &gt; <strong>Apps</strong>, then select <strong>Afterdone - Drift Report</strong> in the left sidebar. Use this page to review open and dismissed conflicts, run a manual check on any issue, delete individual findings, and check monthly usage or the last error.</li>
+  <li><strong>Afterdone - Settings:</strong> In Jira, click <strong>Settings</strong> (gear icon) &gt; <strong>Apps</strong> &gt; <strong>Manage apps</strong>, expand <strong>Afterdone</strong>, and click <strong>Configure</strong> (or select <strong>Afterdone - Settings</strong> under <strong>Apps</strong> if listed in your sidebar). Use this page to pause or resume automatic checks, turn notification emails on or off, adjust the monthly AI check cap (<code>0</code> to <code>300</code>), or delete all stored findings.</li>
+</ul>
+
+<div class="box">
+<p><strong>First-time access prompt:</strong> When you open <strong>Afterdone - Drift Report</strong> for the first time, Atlassian may ask you to <strong>Allow access</strong>. Afterdone uses your own permissions to check which Confluence pages and Jira issues you are allowed to view, so content from restricted spaces or private projects you cannot access stays hidden on your screen.</p>
+</div>
+
+<h2>How a Check Starts</h2>
+<p>Afterdone starts a drift check in three ways:</p>
+<ol>
+  <li><strong>An issue or Epic moves to Done (automatic):</strong> When an issue's status changes to any workflow status in Jira's <strong>Done</strong> status category (and automatic checks are turned on in Settings), Afterdone queues a discovery job. If the issue is an <strong>Epic</strong>, Afterdone also reads the summaries of up to <strong>20</strong> Done child issues of that Epic so the check reflects what was actually delivered.</li>
+  <li><strong>A Jira version is released (automatic):</strong> When a version is released in Jira (and automatic checks are turned on), Afterdone queries up to <strong>50</strong> Done issues in that <code>fixVersion</code> and queues checks spaced <strong>5 seconds</strong> apart to avoid rate limits.</li>
+  <li><strong>Manual "Check issue" (on demand):</strong> In <strong>Afterdone - Drift Report</strong>, type an issue key such as <code>PROJ-123</code> under <strong>Run a check now</strong> and click <strong>Check issue</strong>. Manual checks still run even when automatic checks are paused in Settings and even if the issue has not moved to Done yet, and they never send notification emails.</li>
+</ol>
+
+<h2>How Confluence Pages Are Linked to an Issue</h2>
+<p>For each issue being checked, Afterdone looks for up to <strong>5</strong> Confluence pages in this order:</p>
+<ol>
+  <li><strong>Direct Confluence links on the Jira issue (checked first):</strong> Afterdone inspects up to 100 remote links on the issue (<strong>Link &gt; Confluence page</strong>, including standard <code>/pages/&lt;id&gt;</code> links, editor links, <code>?pageId=&lt;id&gt;</code> links, and <code>/wiki/x/...</code> short links).</li>
+  <li><strong>Confluence pages that mention the issue key (checked next):</strong> If fewer than 5 pages were found via direct links, Afterdone runs a Confluence search (<code>type = page AND text ~ "PROJ-123"</code>) for pages whose text mentions the issue key.</li>
+</ol>
+<p><strong>Tip:</strong> Link your spec, runbook, or guide directly to the Jira issue or Epic—or write the issue key on the Confluence page—so Afterdone knows to check it when the work ships.</p>
+
+<h2>5-Minute First Test</h2>
+<ol>
+  <li><strong>Create a test Confluence page</strong> in a space Afterdone can view—for example, titled <code>Export API guide</code>—containing the sentence: <code>The export endpoint is limited to 100 requests per minute.</code></li>
+  <li><strong>Create a test Jira issue</strong> (for example, <code>PROJ-123</code> in a test project) with summary <code>Raise export rate limit to 500 requests per minute</code> and description: <code>Delivered: the export endpoint limit is now 500 requests per minute.</code></li>
+  <li><strong>Connect the page and issue:</strong> Either link the Confluence page on the Jira issue (<strong>Link &gt; Confluence page</strong>) or add the issue key (<code>PROJ-123</code>) to the Confluence page and publish it.</li>
+  <li><strong>Trigger a check:</strong> Move the Jira issue to <strong>Done</strong> (or open <strong>Settings &gt; Apps &gt; Afterdone - Drift Report</strong>, enter <code>PROJ-123</code> under <strong>Run a check now</strong>, and click <strong>Check issue</strong>).</li>
+  <li><strong>View the result:</strong> Wait about a minute, open <strong>Settings &gt; Apps &gt; Afterdone - Drift Report</strong>, and click <strong>Refresh</strong>. You should see a row quoting <code>"The export endpoint is limited to 100 requests per minute."</code>, the evidence from <code>PROJ-123</code>, why it conflicts, and a severity badge (<code>high</code>, <code>medium</code>, or <code>low</code>). You can open the page to update it, <strong>Dismiss</strong> the finding, or <strong>Delete</strong> the stored finding when finished testing.</li>
+</ol>
+
+<h2>Support</h2>
+<p>Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</div></main>
+<footer><div class="wrap">
+<nav><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

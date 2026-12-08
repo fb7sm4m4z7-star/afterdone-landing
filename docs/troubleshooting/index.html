@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting | Afterdone Docs</title>
+<meta name="description" content="Troubleshoot Afterdone for Jira and Confluence Cloud: Confluence connection warnings, missing findings, monthly cap limits, large pages, Last error, licensing, and emails.">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Afterdone</a><nav><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap">
+<nav class="subnav" aria-label="Documentation sections">
+  <a href="/docs/">Overview</a>
+  <a href="/docs/getting-started/">Getting started</a>
+  <a href="/docs/how-it-works/">How it works</a>
+  <a href="/docs/faq/">FAQ</a>
+  <a href="/docs/troubleshooting/" aria-current="page">Troubleshooting</a>
+  <a href="/docs/data-and-privacy/">Data &amp; privacy</a>
+</nav>
+
+<h1>Troubleshooting</h1>
+<p class="meta">Last updated: December 4, 2026</p>
+
+<p>Each section below covers a real condition handled by Afterdone, with its symptom, root cause, and fix.</p>
+
+<h2>1. "Confluence is not connected" Warning Banner</h2>
+<ul>
+  <li><strong>Symptom:</strong> <strong>Afterdone - Drift Report</strong> displays a yellow warning banner titled <strong>Confluence is not connected</strong> (<em>"Afterdone can't search Confluence on this site yet. Install the app for Confluence too (Confluence settings &gt; Apps), then refresh."</em>).</li>
+  <li><strong>Cause:</strong> Afterdone is installed on Jira, so its Confluence health check (<code>GET /wiki/rest/api/search?cql=type = page&amp;limit=1</code>) failed because the app has not been installed on Confluence on the same Atlassian site (or Confluence is unavailable). Until Confluence is connected, CQL searches cannot run.</li>
+  <li><strong>Fix:</strong>
+    <ol>
+      <li>Open <strong>Confluence</strong> on the same Atlassian site as a Confluence or site administrator.</li>
+      <li>Go to <strong>Confluence settings &gt; Apps</strong> (or open Afterdone in the Atlassian Marketplace / <strong>Manage apps</strong>) and install or connect Afterdone for Confluence.</li>
+      <li>Return to <strong>Jira &gt; Settings &gt; Apps &gt; Afterdone - Drift Report</strong> and click <strong>Refresh</strong>.</li>
+    </ol>
+  </li>
+</ul>
+
+<h2>2. No Findings Appear After an Issue Moves to Done</h2>
+<ul>
+  <li><strong>Symptom:</strong> You moved an issue or Epic to Done (or ran <strong>Check issue</strong>), waited over a minute, clicked <strong>Refresh</strong>, and no new conflict row appeared in <strong>Afterdone - Drift Report</strong>.</li>
+  <li><strong>Cause:</strong> One of five things happened:
+    <ol>
+      <li><strong>No linked or mentioning Confluence page was found:</strong> The issue has no direct Confluence remote link and no Confluence page accessible to the app contains the issue key in its text.</li>
+      <li><strong>The Confluence space is restricted from the app:</strong> The Afterdone app user does not have view permission in the Confluence space where the page lives (<code>403</code>/<code>404</code>), so the page is invisible to CQL search and page reads.</li>
+      <li><strong>No contradictions were found:</strong> The check ran and the page agreed with the Jira issue. Look at the counter above the table (<code>X page(s) with conflicts · Y page check(s) stored</code>): if <code>page check(s) stored</code> increased while <code>page(s) with conflicts</code> stayed <code>0</code>, the page was checked cleanly and had no contradictions.</li>
+      <li><strong>The finding was previously dismissed:</strong> Dismissed findings are hidden by default until you click <strong>Show dismissed</strong>.</li>
+      <li><strong>Automatic checks were paused or the status is not in Jira's Done category:</strong> Automatic triggers only fire when <strong>Check pages automatically</strong> is enabled in <strong>Afterdone - Settings</strong> and the target workflow status belongs to Jira's <strong>Done</strong> status category (<code>statusCategory = done</code>).</li>
+    </ol>
+  </li>
+  <li><strong>Fix:</strong>
+    <ol>
+      <li>Link the Confluence page directly on the Jira issue (<strong>Link &gt; Confluence page</strong>) or add the exact issue key (for example <code>PROJ-123</code>) to the Confluence page text.</li>
+      <li>In Confluence <strong>Space settings &gt; Permissions</strong>, confirm the <strong>Afterdone</strong> app user has <strong>View</strong> permission on that space.</li>
+      <li>Check <strong>Afterdone - Drift Report</strong> for the <strong>Automatic checks are paused</strong> banner, click <strong>Show dismissed</strong> to check hidden items, and confirm in Jira workflow settings that your closing status uses the <strong>Done</strong> (green) status category.</li>
+      <li>Enter the issue key under <strong>Run a check now</strong> and click <strong>Check issue</strong>, then click <strong>Refresh</strong> after about a minute.</li>
+    </ol>
+  </li>
+</ul>
+
+<h2>3. "Monthly check limit reached" Banner</h2>
+<ul>
+  <li><strong>Symptom:</strong> <strong>Afterdone - Drift Report</strong> displays a warning banner titled <strong>Monthly check limit reached</strong> (<em>"X of Y checks used this month"</em>), and <code>skipped (cap)</code> increments under <strong>Usage this month</strong>.</li>
+  <li><strong>Cause:</strong> Your site reached the configured <strong>Maximum AI checks per month</strong> in <strong>Afterdone - Settings</strong> (or the hard ceiling of <strong>300</strong> AI checks per calendar month UTC), or an admin set the monthly cap to <code>0</code>.</li>
+  <li><strong>Fix:</strong>
+    <ul>
+      <li>If your configured cap is below <code>300</code>, open <strong>Jira &gt; Settings &gt; Apps &gt; Manage apps &gt; Afterdone &gt; Configure</strong>, raise <strong>Maximum AI checks per month</strong> (up to <code>300</code>), and click <strong>Save</strong>.</li>
+      <li>If your site has already used <code>300</code> checks in the current month, new AI checks resume automatically on the <strong>1st of the next month (UTC)</strong>. Existing findings remain available in the Drift Report.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>4. Very Large Confluence Pages (Truncated Content or Oversized Response)</h2>
+<ul>
+  <li><strong>Symptom:</strong> A contradiction buried in a very large Confluence page (such as a multi-megabyte table or pasted log dump) is not flagged, or <strong>Last error</strong> reports <code>response exceeds maximum size (5000000 chars)</code>.</li>
+  <li><strong>Cause:</strong> To stay within Forge memory and model context limits, Afterdone enforces three size bounds:
+    <ul>
+      <li>Raw API JSON responses larger than <strong>5,000,000 characters (~5 MB)</strong> are rejected.</li>
+      <li>Up to the first <strong>1,500,000 characters (~1.5 MB)</strong> of Confluence storage XHTML are converted to plain text.</li>
+      <li>When plain text exceeds <strong>16,000 characters</strong>, Afterdone keeps the opening (~2,000 characters) plus the paragraphs that share the most keywords with the Jira issue (up to 16,000 characters total). Paragraphs beyond 1.5 MB of XHTML—or paragraphs sharing zero keywords with the Jira issue on a long page—are not sent to the model.</li>
+    </ul>
+  </li>
+  <li><strong>Fix:</strong> Split oversized monolithic pages (such as pasted build logs or giant archival tables) into smaller, focused Confluence pages, and include clear domain terms or feature names in the Jira issue summary or description so keyword matching selects the relevant section.</li>
+</ul>
+
+<h2>5. "Last error" Shown at the Bottom of the Drift Report</h2>
+<ul>
+  <li><strong>Symptom:</strong> Under <strong>Usage this month</strong>, a line appears such as <code>Last error (YYYY-MM-DD HH:MM UTC): page-check PROJ-123 x page 45678: ...</code> and <code>failed</code> increments.</li>
+  <li><strong>Cause:</strong> A background job stopped permanently without succeeding:
+    <ul>
+      <li><strong>Permanent HTTP error (<code>HTTP 400</code>, <code>401</code>, <code>403</code>, <code>404</code>):</strong> For example, an admin ran <strong>Check issue</strong> on an issue key that does not exist (<code>HTTP 404</code>) or cannot be read by the app. Permanent <code>4xx</code> errors do not retry.</li>
+      <li><strong>Temporary rate limit or service error (<code>HTTP 408</code>, <code>429</code>, <code>5xx</code>) after all retries:</strong> Transient Atlassian or Forge LLM errors are automatically retried up to <strong>4</strong> times with exponential backoff (<code>30s</code>, <code>60s</code>, <code>120s</code>, <code>240s</code>, honoring <code>Retry-After</code> up to <code>900s</code>). If all attempts fail, Afterdone records the sanitized error code in <code>Last error</code> (kept for 30 days).</li>
+    </ul>
+  </li>
+  <li><strong>Fix:</strong> If <code>Last error</code> shows <code>HTTP 404</code> on a manual check, verify that the issue key exists in Jira and uses uppercase project letters and number (for example <code>PROJ-123</code>). If it shows <code>HTTP 429</code> or <code>HTTP 5xx</code> from a temporary outage or rate spike, wait a few minutes and re-run the issue under <strong>Run a check now</strong> &gt; <strong>Check issue</strong>.</li>
+</ul>
+
+<h2>6. "No active license" Warning Banner and Disabled "Check issue" Button</h2>
+<ul>
+  <li><strong>Symptom:</strong> <strong>Afterdone - Drift Report</strong> shows a warning banner titled <strong>No active license</strong> (<em>"Afterdone does not have an active license on this site. Automatic and manual checks are paused until a subscription is active in Manage apps."</em>), and the <strong>Check issue</strong> button is disabled.</li>
+  <li><strong>Cause:</strong> On production installations, Atlassian reports that the site's Marketplace license for Afterdone is inactive, expired, or suspended, or the production app was installed without an active Marketplace subscription. Both automatic product-event triggers and manual checks are paused while unlicensed, though admins can still view, dismiss, or delete existing stored findings.</li>
+  <li><strong>Fix:</strong> Open <strong>Jira &gt; Settings &gt; Apps &gt; Manage apps</strong> (or <strong>Billing</strong> in Atlassian Administration), activate or renew your Marketplace subscription for <strong>Afterdone</strong>, and click <strong>Refresh</strong> in the Drift Report.</li>
+</ul>
+
+<h2>7. Notification Emails Are Not Arriving</h2>
+<ul>
+  <li><strong>Symptom:</strong> A finding appears in <strong>Afterdone - Drift Report</strong>, but the issue's reporter or assignee did not receive an email from Jira.</li>
+  <li><strong>Cause:</strong> Check these four conditions in order:
+    <ol>
+      <li><strong>The check was started manually:</strong> Clicking <strong>Check issue</strong> under <strong>Run a check now</strong> never sends emails—only automatic Done transitions and version releases send emails.</li>
+      <li><strong>Emails are turned off in Afterdone Settings:</strong> <strong>Email the reporter and assignee when their Done issue makes a page outdated</strong> is switched off (<code>emails: off</code> in <strong>Usage this month</strong>).</li>
+      <li><strong>Those exact quotes were already emailed earlier:</strong> Afterdone tracks previously notified quotes per <code>(issueKey, pageId)</code> and only emails when a re-check finds at least one <strong>new</strong> conflicting quote.</li>
+      <li><strong>Issue fields or user Jira notification preferences:</strong> The issue has no assignee (or an inactive user), or the recipient turned off Jira email notifications in their personal Jira notification settings (or Jira's project notification scheme / outgoing mail settings blocked delivery).</li>
+    </ol>
+  </li>
+  <li><strong>Fix:</strong> Confirm <code>emails: on</code> at the bottom of <strong>Afterdone - Drift Report</strong> (or enable the email toggle in <strong>Afterdone - Settings</strong> and click <strong>Save</strong>), test with an automatic Done transition on an issue with an active assignee/reporter and a newly introduced contradiction, and have the recipient check <strong>Jira &gt; Personal settings &gt; Email notifications</strong> and spam.</li>
+</ul>
+
+<h2>8. Findings Show "Restricted page" or "Hidden: you do not have permission to view this content."</h2>
+<ul>
+  <li><strong>Symptom:</strong> In <strong>Afterdone - Drift Report</strong>, one or more rows show <code>Restricted page</code> as the page title or <code>Hidden: you do not have permission to view this content.</code> in <strong>Page says</strong>, <strong>Jira says</strong>, or <strong>Why it conflicts</strong>.</li>
+  <li><strong>Cause:</strong> Background checks run with the app's Forge identity, whereas <strong>Afterdone - Drift Report</strong> verifies your personal Jira and Confluence read permissions (<code>asUser</code>) before displaying any title, summary, quote, or explanation. If your own account cannot view that Confluence page or browse that Jira project—or if you have not completed Atlassian's <strong>Allow access</strong> prompt—Afterdone redacts the restricted fields.</li>
+  <li><strong>Fix:</strong> If prompted by Atlassian to <strong>Allow access</strong>, approve the prompt and refresh the page. Otherwise, ask a space admin or project admin with read access to that Confluence space or Jira project to review the finding.</li>
+</ul>
+
+<h2>Support</h2>
+<p>Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</div></main>
+<footer><div class="wrap">
+<nav><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

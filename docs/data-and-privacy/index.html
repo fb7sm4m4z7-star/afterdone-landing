@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data and Privacy | Afterdone Docs</title>
+<meta name="description" content="How Afterdone handles data inside Atlassian Forge: Runs on Atlassian architecture, KVS storage and retention, redaction, logs, AI processing, and deletion.">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Afterdone</a><nav><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap">
+<nav class="subnav" aria-label="Documentation sections">
+  <a href="/docs/">Overview</a>
+  <a href="/docs/getting-started/">Getting started</a>
+  <a href="/docs/how-it-works/">How it works</a>
+  <a href="/docs/faq/">FAQ</a>
+  <a href="/docs/troubleshooting/">Troubleshooting</a>
+  <a href="/docs/data-and-privacy/" aria-current="page">Data &amp; privacy</a>
+</nav>
+
+<h1>Data and Privacy</h1>
+<p class="meta">Last updated: December 4, 2026</p>
+
+<p>Afterdone is designed around a simple rule: <strong>your Jira and Confluence content stays inside Atlassian.</strong> This page summarizes what Afterdone reads, what it stores, how long it keeps each record, and how administrators can delete data at any time.</p>
+
+<h2>1. Runs on Atlassian — Zero Data Egress</h2>
+<ul>
+  <li><strong>100% Atlassian Forge:</strong> Afterdone runs entirely on Atlassian Forge (<code>nodejs22.x</code> runtime, Forge Async Events queues, Forge Key-Value Store, and Forge LLMs API).</li>
+  <li><strong>No external servers or network calls:</strong> Afterdone uses no Forge Remote endpoints, declares zero external fetch or egress permissions in <code>manifest.yml</code>, and includes no analytics trackers, cookies, or third-party SDKs.</li>
+  <li><strong>Data residency:</strong> All persistent app state is stored in your site's partitioned Forge Key-Value Store (<code>@forge/kvs</code>), which stays inside Atlassian infrastructure and follows Atlassian's Forge data residency rules for your site.</li>
+</ul>
+
+<h2>2. What Data Afterdone Reads vs. Stores</h2>
+<div class="tbl"><table>
+  <tr><th>Data Category</th><th>What Is Read at Check Time</th><th>What Is Stored in Forge KVS</th><th>Retention (TTL)</th></tr>
+  <tr>
+    <td><strong>Jira issue context</strong></td>
+    <td>Issue key, summary, type, status, status category, resolution, resolution date, fix versions, description, up to 5 latest comments, up to 100 remote link URLs, and (for Epics) keys + summaries of up to 20 Done child issues</td>
+    <td>Only <code>issueKey</code>, <code>issueSummary</code>, <code>issueStatus</code>, optional <code>versionName</code>, and up to 5 short <code>jiraEvidence</code> excerpts (<code>&lt;= 1,000</code> chars each) inside <code>finding:&lt;issueKey&gt;:&lt;pageId&gt;</code>. Full issue descriptions, comments, and remote link lists are <strong>not</strong> stored.</td>
+    <td><strong>180 days</strong> (automatic expiry), or until deleted in-app or replaced</td>
+  </tr>
+  <tr>
+    <td><strong>Confluence page content</strong></td>
+    <td>Page ID, title, URL, version number, and up to 1.5 MB of storage XHTML converted to plain text</td>
+    <td>Only <code>pageId</code>, <code>pageTitle</code>, <code>pageUrl</code>, <code>pageVersion</code>, and up to 5 verbatim <code>pageQuote</code> excerpts (<code>&lt;= 1,000</code> chars each) plus short AI <code>explanation</code>s (<code>&lt;= 1,000</code> chars each) inside <code>finding:&lt;issueKey&gt;:&lt;pageId&gt;</code>. Full page text is <strong>not</strong> stored.</td>
+    <td><strong>180 days</strong> (automatic expiry), or until deleted in-app or auto-purged on <code>404</code>/<code>403</code></td>
+  </tr>
+  <tr>
+    <td><strong>Idempotency cache hash</strong></td>
+    <td>Computed from prompt version, Jira brief, page ID, and page version</td>
+    <td>Irreversible <code>SHA-256</code> <code>inputHash</code> stored on <code>finding:&lt;issueKey&gt;:&lt;pageId&gt;</code> so unchanged pages are not re-checked</td>
+    <td><strong>180 days</strong> (stored with finding)</td>
+  </tr>
+  <tr>
+    <td><strong>Monthly usage counters</strong></td>
+    <td>Incremented when checks run or skip</td>
+    <td><code>usage:&lt;YYYY-MM&gt;</code>: integer counts only (<code>llmCalls</code>, <code>inputTokens</code>, <code>outputTokens</code>, <code>skippedCached</code>, <code>skippedCap</code>, <code>skippedPaused</code>, <code>failed</code>, <code>malformed</code>)</td>
+    <td><strong>365 days</strong> from the last update in that month</td>
+  </tr>
+  <tr>
+    <td><strong>Last error summary</strong></td>
+    <td>Recorded only when a check stops permanently or exhausts retries</td>
+    <td><code>last-error</code>: UTC timestamp, step (<code>discover</code> / <code>page-check</code> + IDs), and sanitized HTTP status or error summary (never HTTP response bodies or page content)</td>
+    <td><strong>30 days</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Queue deduplication &amp; leases</strong></td>
+    <td>Queue event ID, issue <code>updated</code> timestamp, short lock tokens</td>
+    <td><code>event:&lt;eventId&gt;</code> (<code>7</code> days), <code>discovered:&lt;issueKey&gt;</code> (<code>1</code> day), <code>lease:&lt;name&gt;</code> (<code>1</code> day)</td>
+    <td><strong>1 to 7 days</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Admin settings</strong></td>
+    <td>Configured on <strong>Afterdone - Settings</strong></td>
+    <td><code>settings</code>: <code>checksEnabled</code>, <code>emailsEnabled</code>, and <code>monthlyCap</code> (<code>0</code> to <code>300</code>)</td>
+    <td>Kept until changed or app is uninstalled</td>
+  </tr>
+</table></div>
+<p><em>Note on Forge KVS expiry:</em> Forge KVS removes expired keys asynchronously within up to 48 hours after their TTL timestamp passes. Dismissing or reopening a finding preserves its original remaining expiration window rather than resetting the 180-day clock.</p>
+
+<h2>3. Personal Data Minimization</h2>
+<ul>
+  <li><strong>No user profile storage:</strong> Afterdone never queries user profile endpoints and stores <strong>no</strong> Atlassian account IDs, email addresses, usernames, or avatars.</li>
+  <li><strong>Incidental names in content excerpts:</strong> Because a finding quotes sentences and titles authored by your team in Confluence and Jira, those excerpts may contain a person's name if your team wrote one in the issue or page. For this reason, Afterdone treats stored findings as potentially containing personal data and gives administrators immediate deletion controls.</li>
+  <li><strong>Credentials:</strong> Afterdone never requests, reads, or stores passwords, API tokens, or personal access tokens.</li>
+</ul>
+
+<h2>4. Access Controls, Redaction, and Emails</h2>
+<ul>
+  <li><strong>Admin-only pages with per-viewer redaction:</strong> Only Jira administrators can open <strong>Afterdone - Drift Report</strong> and <strong>Afterdone - Settings</strong>. Before returning findings in the Drift Report, Afterdone verifies via <code>asUser()</code> which Confluence pages and Jira issues the viewing admin is personally permitted to read, redacting titles, summaries, quotes, evidence, and explanations for any item that admin cannot access.</li>
+  <li><strong>Notification emails via Jira:</strong> When automatic checks find new conflicts and emails are enabled, Afterdone asks Jira's built-in <code>/rest/api/3/issue/{issueKey}/notify</code> API to notify the issue's reporter and assignee. Jira resolves the recipients and applies each user's Jira notification settings; Afterdone never sees recipient email addresses. In current app code, the notification email includes only the Jira issue key and summary, the number of flagged sentences, and an ID-only Confluence page link (<code>/wiki/pages/viewpage.action?pageId=&lt;id&gt;</code>), omitting page titles, space keys, and quotes so Confluence content is never exposed via email.</li>
+</ul>
+
+<h2>5. AI Processing (<code>@forge/llm</code>)</h2>
+<ul>
+  <li>To compare an issue and a page, Afterdone sends up to <strong>6,000</strong> characters of Jira issue context and up to <strong>16,000</strong> characters of Confluence page text to <strong>Claude Haiku</strong> via Atlassian's <strong>Forge LLMs API</strong>.</li>
+  <li>Requests stay inside Atlassian's Forge platform. Afterdone does not call external AI providers and <strong>never uses your content to train any AI model</strong>.</li>
+</ul>
+
+<h2>6. Application Logs</h2>
+<ul>
+  <li>Technical logs written by Afterdone contain only issue keys, numeric page and version IDs, normalized <code>statusCategory</code> keys, HTTP methods/pathnames/status codes, and integer counts.</li>
+  <li>Logs exclude Confluence page bodies, Jira descriptions and comments, HTTP error response bodies, release names, custom workflow status names, user names, and email addresses.</li>
+  <li>Logs remain in Atlassian's Forge logging infrastructure and are visible to the developer only if your site administrator enables app log sharing in Atlassian Administration.</li>
+</ul>
+
+<h2>7. Deleting Data and Uninstalling</h2>
+<ul>
+  <li><strong>Delete a single finding:</strong> Open <strong>Jira &gt; Settings &gt; Apps &gt; Afterdone - Drift Report</strong>, click <strong>Delete</strong> next to the finding, and click <strong>Confirm delete</strong>.</li>
+  <li><strong>Delete all stored findings:</strong> Open <strong>Jira &gt; Settings &gt; Apps &gt; Manage apps &gt; Afterdone &gt; Configure</strong> (<strong>Afterdone - Settings</strong>), click <strong>Delete all stored findings</strong>, and click <strong>Confirm delete all</strong>.</li>
+  <li><strong>Automatic cleanup when source content is removed:</strong> When a background page check receives HTTP <code>404</code> or <code>403</code> for the Confluence page—or HTTP <code>404</code> for the Jira issue—Afterdone deletes the stored finding for that issue/page pair.</li>
+  <li><strong>Uninstalling Afterdone:</strong> When your organization uninstalls Afterdone, Atlassian soft-deletes the app's Forge storage for your site and permanently deletes it according to Atlassian's Forge hosted storage retention schedule. Afterdone holds no external copy of your data.</li>
+</ul>
+
+<p>For full legal terms, see the <a href="/privacy/">Privacy Policy</a>, <a href="/security/">Security page</a>, and <a href="/terms/">End User License Agreement</a>.</p>
+
+<h2>Support</h2>
+<p>Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</div></main>
+<footer><div class="wrap">
+<nav><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>

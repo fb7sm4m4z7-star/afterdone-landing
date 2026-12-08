@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works | Afterdone Docs</title>
+<meta name="description" content="How Afterdone compares Done Jira work with Confluence pages, verifies quotes, sends minimal notification emails, enforces monthly check caps, and handles deleted or restricted content.">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Afterdone</a><nav><a href="/docs/" aria-current="page">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap">
+<nav class="subnav" aria-label="Documentation sections">
+  <a href="/docs/">Overview</a>
+  <a href="/docs/getting-started/">Getting started</a>
+  <a href="/docs/how-it-works/" aria-current="page">How it works</a>
+  <a href="/docs/faq/">FAQ</a>
+  <a href="/docs/troubleshooting/">Troubleshooting</a>
+  <a href="/docs/data-and-privacy/">Data &amp; privacy</a>
+</nav>
+
+<h1>How Afterdone Works</h1>
+<p class="meta">Last updated: December 4, 2026</p>
+
+<h2>The End-to-End Flow</h2>
+<p>Afterdone runs asynchronously inside Atlassian Forge so checks never slow down Jira transitions or version releases:</p>
+<ol>
+  <li><strong>Trigger:</strong> A Jira issue or Epic transitions into a <strong>Done</strong>-category status, a Jira version is released, or a Jira administrator runs <strong>Check issue</strong> from <strong>Afterdone - Drift Report</strong>.</li>
+  <li><strong>Step 1 — Discover linked pages:</strong> A background worker reads the Jira issue (summary, type, status, resolution, resolution date, fix versions, description, up to <strong>5</strong> latest comments, up to <strong>100</strong> remote links, and—for Epics—summaries of up to <strong>20</strong> Done child issues). It collects up to <strong>5</strong> Confluence page IDs from direct remote links first and then from Confluence pages that mention the issue key, queueing one check per page spaced <strong>5 seconds</strong> apart.</li>
+  <li><strong>Step 2 — Compare one issue with one page:</strong> For each <code>(issue, page)</code> pair, Afterdone fetches the Confluence page's storage XHTML, converts it to plain text, and builds a compact Jira brief (up to <strong>6,000</strong> characters).</li>
+  <li><strong>Skip unchanged pairs:</strong> Afterdone computes a <code>SHA-256</code> hash of the prompt version, the Jira brief, the page ID, and the Confluence page version number. If that hash matches the previous stored check for that issue and page, Afterdone skips the AI call (<code>skipped (unchanged)</code>) so unchanged pages never consume your monthly check cap.</li>
+  <li><strong>AI comparison &amp; quote verification:</strong> If the content is new or changed and your site is under its monthly cap, Afterdone reserves 1 check slot and sends the Jira brief and relevant page text (up to <strong>16,000</strong> characters—keeping the page opening plus the paragraphs sharing the most keywords with the Jira issue) to <strong>Claude Haiku</strong> through Atlassian's <strong>Forge LLMs API</strong>. Every returned quote is verified against the full page text before saving.</li>
+  <li><strong>Save &amp; notify:</strong> The finding is saved in your site's Forge storage (KVS) for <strong>180 days</strong>. On automatic checks that uncover new conflicts (when emails are enabled in Settings), Afterdone asks Jira to email the issue's reporter and assignee.</li>
+  <li><strong>Review in the Drift Report:</strong> Jira administrators review findings in <strong>Afterdone - Drift Report</strong>, open the Confluence page to fix outdated text, <strong>Dismiss</strong> (or <strong>Reopen</strong>) findings, or <strong>Delete</strong> stored findings. Afterdone never edits, archives, or deletes Confluence pages or Jira issues.</li>
+</ol>
+
+<h2>What a "Conflict" Means</h2>
+<p>Afterdone instructs the model to report <strong>only direct contradictions</strong> between what the Confluence page states and what the Done Jira work says was decided or delivered—such as a changed behavior, limit, scope, owner, date, status, or decision. Missing details, writing style, and topics the Jira issue does not address are ignored.</p>
+
+<p>Each finding can contain up to <strong>5</strong> conflicts per page. Every conflict includes:</p>
+<ul>
+  <li><strong>Page says (<code>pageQuote</code>):</strong> One verbatim sentence or table cell copied from the Confluence page (up to 1,000 characters).</li>
+  <li><strong>Jira says (<code>jiraEvidence</code>):</strong> A short quote or paraphrase from the Jira issue, its comments, or its Done Epic child issues proving the change (up to 1,000 characters).</li>
+  <li><strong>Why it conflicts (<code>explanation</code>):</strong> A short explanation of what no longer matches (up to 1,000 characters).</li>
+  <li><strong>Severity:</strong> <code>high</code> (readers or Rovo would act on wrong information), <code>medium</code> (misleading statement), or <code>low</code> (minor or outdated wording).</li>
+</ul>
+
+<h3>Hallucination Guard</h3>
+<p>Before any conflict is saved or counted, Afterdone checks that the normalized <code>pageQuote</code> (at least 8 characters long, or its first 80 normalized characters) actually appears in the full plain text of the Confluence page. Any quote that does not appear on the page—or duplicates another quote in the same check—is automatically dropped. If the AI response is unreadable, Afterdone treats it as zero conflicts without charging for a retry.</p>
+
+<h3>Dismissing vs. Deleting Findings</h3>
+<ul>
+  <li><strong>Dismiss / Reopen:</strong> Hides a finding from the default open view in the Drift Report (click <strong>Show dismissed</strong> to view dismissed items again). Dismissing or reopening preserves the finding's original 180-day expiration timestamp. If the issue or page changes later and a re-check produces the exact same conflicting quotes, the <code>dismissed</code> status is kept; if the quotes change, the finding reopens automatically.</li>
+  <li><strong>Delete:</strong> Permanently removes the stored finding (and its cached check hash) from Forge storage after an in-page confirmation step.</li>
+</ul>
+
+<h2>What the Email to Reporter and Assignee Contains (and Does Not Contain)</h2>
+<p>When an <strong>automatic</strong> check (<code>issue-done</code> or <code>version-released</code>) finds at least one conflicting quote that has not been emailed before for that issue and page—and email notifications are enabled in <strong>Afterdone - Settings</strong>—Afterdone calls Jira's built-in <code>/rest/api/3/issue/{issueKey}/notify</code> endpoint targeting only the issue's <strong>reporter</strong> and <strong>assignee</strong> (never watchers or voters). Jira resolves the recipients and respects each user's personal Jira notification preferences. Manual checks (<strong>Check issue</strong>) never send emails.</p>
+
+<p>Because a Jira reporter or assignee might not have permission to read a restricted Confluence page, the notification email is intentionally minimal:</p>
+
+<div class="box">
+<p><strong>What the email contains</strong></p>
+<ul>
+  <li>The Jira issue key and issue summary (which recipients of that Jira issue can already access).</li>
+  <li>How many conflicting sentences were found (<code>1 sentence</code> or <code>&lt;N&gt; sentences</code>).</li>
+  <li>A neutral, ID-only link to the Confluence page (<code>/wiki/pages/viewpage.action?pageId=&lt;id&gt;</code>), where Confluence enforces its own page permissions when the recipient clicks it.</li>
+  <li>A note asking the recipient to review and update the page if they can view it, and noting that Jira administrators can see the full details in <strong>Afterdone - Drift Report</strong>.</li>
+</ul>
+</div>
+
+<div class="box">
+<p><strong>What the email does NOT contain</strong></p>
+<ul>
+  <li>No Confluence page title.</li>
+  <li>No Confluence space key or slug.</li>
+  <li>No quoted sentences from the Confluence page.</li>
+  <li>No Jira evidence excerpt or AI explanation.</li>
+  <li>No recipient email addresses or Atlassian account IDs are read or stored by Afterdone.</li>
+</ul>
+</div>
+
+<h2>The Monthly Check Cap and How to Change It</h2>
+<p>To keep usage predictable, Afterdone enforces a monthly cap on AI checks per site:</p>
+<ul>
+  <li><strong>Default and maximum:</strong> <strong>300</strong> AI checks per calendar month (UTC). One check equals one <code>(Jira issue, Confluence page)</code> pair sent to the Forge LLMs API.</li>
+  <li><strong>What does not count against the cap:</strong> Discovering linked pages with 0 results, skipping unchanged issue/page pairs via the stored <code>inputHash</code> (<code>skipped (unchanged)</code>), skipping paused automatic events, and skipping missing or restricted pages (<code>404</code>/<code>403</code>) do <strong>not</strong> use any AI checks.</li>
+  <li><strong>Counted before the AI call:</strong> Afterdone reserves 1 check inside a short KVS lease before calling the AI model, so parallel bursts and retries cannot exceed your cap.</li>
+</ul>
+
+<p><strong>How to change the cap:</strong></p>
+<ol>
+  <li>In Jira, open <strong>Settings &gt; Apps &gt; Manage apps</strong>, expand <strong>Afterdone</strong>, and click <strong>Configure</strong> to open <strong>Afterdone - Settings</strong>.</li>
+  <li>Under <strong>Maximum AI checks per month (0 to 300)</strong>, enter any whole number from <code>0</code> to <code>300</code>.</li>
+  <li>Click <strong>Save</strong>. Setting the cap to <code>0</code> stops all new AI calls immediately while keeping existing findings available in the Drift Report. Usage counters reset automatically on the <strong>1st of each calendar month (UTC)</strong>.</li>
+</ol>
+
+<h2>What Happens When a Page or Issue Is Deleted or Restricted</h2>
+<p>Afterdone protects against stale or unauthorized content at two layers:</p>
+<ol>
+  <li><strong>Automatic cleanup during background checks:</strong> When a <code>page-check</code> job runs and Confluence returns HTTP <code>404</code> (deleted) or <code>403</code> (restricted from the app) for the page—or Jira returns HTTP <code>404</code> (deleted) for the issue—Afterdone deletes any stored finding for that <code>(issueKey, pageId)</code> pair from Forge storage instead of keeping old quotes.</li>
+  <li><strong>Per-admin redaction when viewing the Drift Report:</strong> Whenever an admin opens <strong>Afterdone - Drift Report</strong>, Afterdone queries Confluence and Jira using <strong>that viewing admin's own permissions</strong> (<code>asUser</code>) and redacts anything they cannot read:
+    <ul>
+      <li><strong>If the admin cannot view the Confluence page:</strong> The page title is shown as <code>Restricted page</code>, the link becomes an ID-only URL (<code>/wiki/pages/viewpage.action?pageId=&lt;id&gt;</code>), and both <strong>Page says</strong> and <strong>Why it conflicts</strong> are replaced with <code>Hidden: you do not have permission to view this content.</code></li>
+      <li><strong>If the admin cannot browse the Jira issue:</strong> The issue summary, version name, <strong>Jira says</strong>, and <strong>Why it conflicts</strong> are replaced with <code>Hidden: you do not have permission to view this content.</code></li>
+    </ul>
+  </li>
+</ol>
+
+<h2>Support</h2>
+<p>Email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a>. We reply within 2 business days.</p>
+</div></main>
+<footer><div class="wrap">
+<nav><a href="/docs/">Docs</a><a href="/support/">Support</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<p>Afterdone is an independent product and is not affiliated with or endorsed by Atlassian. Jira, Confluence, and Rovo are trademarks of Atlassian.</p>
+<p>Contact: <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a></p>
+</div></footer>
+</body>
+</html>
