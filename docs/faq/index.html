@@ -27,7 +27,7 @@
 </nav>
 <article>
 <h1 id="frequently-asked-questions">Frequently asked questions</h1>
-<p class="meta">Last updated: December 5, 2026</p>
+<p class="meta">Last updated: December 8, 2026</p>
 <h2 id="before-you-install">Before you install</h2>
 <h3 id="what-problem-does-afterdone-solve">What problem does Afterdone solve?</h3>
 <p>When work in Jira is finished, the Confluence pages about it often still describe the old plan. People and Rovo keep repeating the old answer. Afterdone checks those pages when the work reaches Done and shows you the exact sentences to fix. It looks for contradictions with finished work, not just pages that are old.</p>
@@ -35,6 +35,8 @@
 <p>No. Afterdone only reads and reports. It cannot edit Confluence pages, and in Jira it only asks Jira to send a notification email. It never creates, edits, transitions, or comments on issues.</p>
 <h3 id="what-do-we-need-to-use-it">What do we need to use it?</h3>
 <p>Jira Cloud and Confluence Cloud on the same Atlassian site, a Jira administrator to install it, and an active subscription or trial from the Atlassian Marketplace. Data Center and Server are not supported.</p>
+<h3 id="do-i-install-afterdone-in-confluence-too">Do I install Afterdone in Confluence too?</h3>
+<p>You don't install a second app. You install <strong>Afterdone: Outdated Documentation Check for Jira</strong> once, in Jira, and then <strong>connect</strong> it to Confluence: in <a href="https://admin.atlassian.com">admin.atlassian.com</a>, go to <strong>Apps &gt; Sites &gt;</strong> your site <strong>&gt; Connected apps</strong>, select <strong>View App Details</strong> for Afterdone: Outdated Documentation Check for Jira, and click <strong>Connect</strong> next to Confluence. There's no separate Confluence listing on the Marketplace and no extra cost. The setup panel in the Drift Report turns green, <strong>Afterdone is set up</strong>, once both are connected. Step-by-step: <a href="/docs/getting-started/">Getting started</a>.</p>
 <h3 id="which-permissions-does-it-ask-for-and-why">Which permissions does it ask for, and why?</h3>
 <p>Five, each the minimum needed. See the <a href="/docs/data-and-privacy/#permissions">permissions table</a> for what each one is used for. The one people ask about is <code>write:jira-work</code>: Afterdone uses it only to ask Jira to email the reporter and assignee. It never changes issues.</p>
 <h3 id="does-any-of-our-data-leave-atlassian">Does any of our data leave Atlassian?</h3>

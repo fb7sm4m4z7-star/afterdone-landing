@@ -27,7 +27,7 @@
 </nav>
 <article>
 <h1 id="using-the-drift-report">Using the Drift Report</h1>
-<p class="meta">Last updated: December 5, 2026</p>
+<p class="meta">Last updated: December 8, 2026</p>
 <p><strong>Afterdone - Drift Report</strong> is where every finding lands. Open it from Jira <strong>Settings &gt; Apps &gt; Afterdone - Drift Report</strong>. Only Jira administrators can open it.</p>
 <h2 id="reading-a-finding">Reading a finding</h2>
 <p>Each row is one sentence on a Confluence page that contradicts finished Jira work.</p>
@@ -98,23 +98,26 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Confluence is not connected</strong></td>
-<td>Afterdone can't search Confluence on this site. Add the app in <strong>Confluence settings &gt; Apps</strong> and refresh.</td>
+<td><strong>Afterdone is set up</strong> (green)</td>
+<td>Jira and Confluence are connected, the license is active, and automatic checks are on. Nothing to do.</td>
 </tr>
 <tr>
-<td><strong>Automatic checks are paused</strong></td>
-<td>Someone turned off automatic checks in Settings. Manual checks still work.</td>
+<td><strong>Finish setting up Afterdone</strong></td>
+<td>Something blocks checks. Follow the step marked <strong>Action needed</strong>, for example connecting Confluence (see <a href="/docs/troubleshooting/#confluence-not-connected">Troubleshooting</a>), then click <strong>Refresh</strong>.</td>
 </tr>
 <tr>
 <td><strong>Monthly check limit reached</strong></td>
 <td>This month's AI checks are used up. They resume on the 1st (UTC), or raise the limit in Settings.</td>
 </tr>
-<tr>
-<td><strong>No active license</strong></td>
-<td>The subscription isn't active. Checks are paused, but you can still view and delete findings.</td>
-</tr>
 </tbody>
 </table></div>
+<p>In the <strong>Finish setting up Afterdone</strong> checklist, <strong>Action needed</strong> can mean:</p>
+<ul>
+<li><strong>Connected to Confluence</strong>: the app isn't connected to Confluence yet.</li>
+<li><strong>Subscription active</strong>: the subscription isn't active. Checks are paused, but you can still view and delete findings.</li>
+<li><strong>Automatic checks on</strong>: someone paused automatic checks in Settings. Manual checks still work.</li>
+</ul>
+<p><strong>First check: Waiting</strong> is normal right after install. It turns to <strong>Done</strong> after the first page check.</p>
 <p>Each one is covered in <a href="/docs/troubleshooting/">Troubleshooting</a>.</p>
 <h2 id="usage-this-month">Usage this month</h2>
 <p>The bottom of the report shows this month's numbers (calendar month, UTC):</p>

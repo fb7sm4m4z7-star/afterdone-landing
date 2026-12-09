@@ -27,7 +27,7 @@
 </nav>
 <article>
 <h1 id="troubleshooting">Troubleshooting</h1>
-<p class="meta">Last updated: December 5, 2026</p>
+<p class="meta">Last updated: December 8, 2026</p>
 <p>Each section lists the symptom, the likely cause, and the fix. If none of these match, email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a> with your site URL, the issue key, and a screenshot.</p>
 <h2 id="no-findings">No findings after an issue moved to Done</h2>
 <p><strong>Symptom:</strong> you moved an issue to Done, waited a minute, clicked <strong>Refresh</strong>, and nothing new appears.</p>
@@ -37,17 +37,25 @@
 <li><strong>Is a page connected to the issue?</strong> Link the page from the issue (<strong>Link &gt; Confluence page</strong>) or type the issue key on the page. Then click <strong>Check issue</strong> in the Drift Report.</li>
 <li><strong>Can the app see the page?</strong> Pages in restricted spaces, or with view restrictions that exclude apps, are skipped.</li>
 <li><strong>Is the status in the Done category?</strong> In Jira workflow settings, the target status must be in the green <strong>Done</strong> category.</li>
-<li><strong>Are automatic checks on?</strong> If the report shows <strong>Automatic checks are paused</strong>, turn them on in <a href="/docs/settings/">Settings</a>.</li>
+<li><strong>Are automatic checks on?</strong> If the setup panel shows <strong>Automatic checks on: Action needed</strong>, turn them on in <a href="/docs/settings/">Settings</a>.</li>
 <li><strong>Was it dismissed?</strong> Click <strong>Show dismissed</strong>.</li>
 <li><strong>Did you just install?</strong> Wait a minute after the transition, then refresh. Checks run in the background and are spaced a few seconds apart.</li>
 </ol>
-<h2 id="confluence-not-connected">"Confluence is not connected"</h2>
-<p><strong>Cause:</strong> Afterdone is installed in Jira but can't search Confluence on the same site, usually because the app isn't added to Confluence yet.</p>
-<p><strong>Fix:</strong> as a site or Confluence admin, open <strong>Confluence settings &gt; Apps</strong> and add Afterdone. Return to the Drift Report and click <strong>Refresh</strong>. Until then, only pages linked directly from issues can be found, and reading them may still fail.</p>
+<h2 id="confluence-not-connected">Confluence is not connected</h2>
+<p><strong>Symptom:</strong> the setup panel shows <strong>Finish setting up Afterdone</strong> with <strong>Connected to Confluence: Action needed</strong>.</p>
+<p><strong>Cause:</strong> Afterdone is installed in Jira but not connected to Confluence on the same site. Atlassian doesn't connect the second app automatically.</p>
+<p><strong>Fix:</strong> connect the app to Confluence. It's the same app you installed in Jira; there is no separate Confluence listing to install.</p>
+<ol>
+<li>As an organization or site admin, go to <a href="https://admin.atlassian.com">admin.atlassian.com</a> and select <strong>Apps &gt; Sites &gt;</strong> your site <strong>&gt; Connected apps</strong>.</li>
+<li>Find <strong>Afterdone: Outdated Documentation Check for Jira</strong> and select <strong>View App Details</strong>.</li>
+<li>On the <strong>Connections</strong> tab, click <strong>Connect</strong> next to <strong>Confluence</strong> and confirm the permissions.</li>
+<li>Return to the Drift Report and click <strong>Refresh</strong>. The setup panel turns green: <strong>Afterdone is set up</strong>.</li>
+</ol>
+<p>Until Confluence is connected, Afterdone can't search or read pages, so no drift is found.</p>
 <h2 id="monthly-limit">"Monthly check limit reached"</h2>
 <p><strong>Cause:</strong> this month's AI checks reached the limit set in Settings (maximum 300).</p>
 <p><strong>Fix:</strong> raise the limit in <a href="/docs/settings/#monthly-ai-check-limit">Settings</a> if it's below 300, or wait until the 1st of next month (UTC), when checks resume automatically. Existing findings stay available.</p>
-<h2 id="no-active-license">"No active license"</h2>
+<h2 id="no-active-license">Subscription not active</h2>
 <p><strong>Cause:</strong> Atlassian reports that the site's Afterdone subscription or trial isn't active. Automatic and manual checks are paused, and the <strong>Check issue</strong> button is disabled.</p>
 <p><strong>Fix:</strong> in Jira, go to <strong>Settings &gt; Apps &gt; Manage apps</strong>, find Afterdone, and start or renew the subscription. Then refresh the Drift Report. You can view and delete existing findings at any time, even without a license.</p>
 <h2 id="last-error">A "Last error" line appears</h2>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started | Afterdone Docs</title>
-<meta name="description" content="Install Afterdone, connect Confluence, find the admin pages, and run your first drift check in five minutes.">
+<meta name="description" content="Install Afterdone in Jira, connect it to Confluence, find the admin pages, and run your first drift check in five minutes.">
 <link rel="canonical" href="https://getafterdone.com/docs/getting-started/">
 <link rel="icon" href="/media/brand/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/page.css">
@@ -27,21 +27,30 @@
 </nav>
 <article>
 <h1 id="getting-started">Getting started</h1>
-<p class="meta">Last updated: December 5, 2026</p>
+<p class="meta">Last updated: December 8, 2026</p>
 <p>Afterdone checks your Confluence pages when Jira work reaches Done, and flags the sentences that now contradict what shipped. This guide takes about five minutes.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
-<li><strong>Jira Cloud and Confluence Cloud on the same Atlassian site.</strong> Afterdone is installed in Jira. It needs Confluence on the same site to search and read pages.</li>
+<li><strong>Jira Cloud and Confluence Cloud on the same Atlassian site.</strong> Afterdone is installed in Jira and then <strong>connected to Confluence</strong> on the same site, so it can search and read pages. Connecting Confluence costs nothing extra.</li>
 <li><strong>A Jira administrator</strong> to install the app. Only Jira administrators can open the Afterdone pages.</li>
 <li><strong>An active subscription or trial</strong> from the Atlassian Marketplace. Without one, checks are paused (see <a href="/docs/troubleshooting/#no-active-license">Troubleshooting</a>).</li>
 </ul>
-<h2 id="1-install-the-app">1. Install the app</h2>
+<h2 id="1-install-the-app-in-jira-and-connect-it-to-confluence">1. Install the app in Jira and connect it to Confluence</h2>
+<p>Afterdone needs <strong>both</strong> Jira and Confluence. You install it once, in Jira, and then connect the same app to Confluence. You won't find a separate Confluence app on the Marketplace: it's the same app, <strong>Afterdone: Outdated Documentation Check for Jira</strong>.</p>
 <ol>
-<li>In Jira, open <strong>Settings (gear icon) &gt; Apps</strong>, search the Marketplace for <strong>Afterdone</strong>, and start the install (or start from the app's page on the Atlassian Marketplace).</li>
-<li>Review the permissions Atlassian shows you. Each one is explained on <a href="/docs/data-and-privacy/#permissions">Data, privacy, and permissions</a>.</li>
-<li>Make sure Afterdone is also available in <strong>Confluence</strong> on the same site. If the Drift Report later shows <strong>Confluence is not connected</strong>, open <strong>Confluence settings &gt; Apps</strong> and add Afterdone there, then refresh the report.</li>
+<li><strong>Install in Jira.</strong> On the Atlassian Marketplace, open <strong>Afterdone: Outdated Documentation Check for Jira</strong> and click <strong>Try it free</strong> (or, in Jira, open <strong>Settings (gear icon) &gt; Apps</strong>, search for <strong>Afterdone</strong>). If the install window lets you choose which apps to connect, select <strong>Jira</strong> and <strong>Confluence</strong>.</li>
+<li><strong>Review the permissions</strong> Atlassian shows you. Each one is explained on <a href="/docs/data-and-privacy/#permissions">Data, privacy, and permissions</a>.</li>
+<li><strong>Connect it to Confluence.</strong> Atlassian doesn't connect the second app automatically. If you didn't select Confluence during install:<ol>
+<li>Go to <a href="https://admin.atlassian.com">admin.atlassian.com</a> (Atlassian Administration). Choose your organization if you have more than one.</li>
+<li>Select <strong>Apps</strong>, then <strong>Sites</strong>, then your site.</li>
+<li>In the left sidebar, select <strong>Connected apps</strong>.</li>
+<li>Find <strong>Afterdone: Outdated Documentation Check for Jira</strong> and select <strong>View App Details</strong>.</li>
+<li>On the <strong>Connections</strong> tab, next to <strong>Confluence</strong> ("Not connected"), click <strong>Connect</strong>, review the permissions, and confirm.</li>
 </ol>
-<p>There are no API keys to create and nothing to configure. Automatic checks and emails are on by default, with a limit of 300 AI checks per month.</p>
+</li>
+<li><strong>Check the setup.</strong> Open <strong>Afterdone - Drift Report</strong> (see below). A green <strong>Afterdone is set up</strong> message means Jira and Confluence are both connected. If you see <strong>Finish setting up Afterdone</strong>, follow the step marked <strong>Action needed</strong>.</li>
+</ol>
+<p>There are no API keys to create and nothing else to configure. Automatic checks and emails are on by default, with a limit of 300 AI checks per month.</p>
 <h2 id="2-find-the-afterdone-pages">2. Find the Afterdone pages</h2>
 <p>Both pages are in Jira administration:</p>
 <div class="tbl"><table>
@@ -65,6 +74,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>At the top of both pages, a setup panel shows whether Afterdone is installed in Jira, connected to Confluence, licensed, and running.</p>
 <p>The first time you open the Drift Report, Atlassian may ask you to <strong>Allow access</strong>. Afterdone uses your own permissions to hide any page or issue you are not allowed to see. Click <strong>Allow access</strong> once and the report loads.</p>
 <h2 id="3-tell-afterdone-which-pages-belong-to-an-issue">3. Tell Afterdone which pages belong to an issue</h2>
 <p>Afterdone finds pages in two ways. You don't have to change how your team works, but either habit makes results better:</p>
