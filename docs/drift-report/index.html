@@ -27,7 +27,7 @@
 </nav>
 <article>
 <h1 id="using-the-drift-report">Using the Drift Report</h1>
-<p class="meta">Last updated: December 8, 2026</p>
+<p class="meta">Last updated: December 23, 2026</p>
 <p><strong>Afterdone - Drift Report</strong> is where every finding lands. Open it from Jira <strong>Settings &gt; Apps &gt; Afterdone - Drift Report</strong>. Only Jira administrators can open it.</p>
 <h2 id="reading-a-finding">Reading a finding</h2>
 <p>Each row is one sentence on a Confluence page that contradicts finished Jira work.</p>
@@ -67,7 +67,7 @@
 </div>
 <h2 id="what-to-do-with-a-finding">What to do with a finding</h2>
 <ul>
-<li><strong>Fix the page.</strong> Open the page, update the sentence, and publish. The next time the issue is checked, Afterdone sees the new page version and checks it again.</li>
+<li><strong>Fix the page.</strong> Open the page, update the sentence, and publish. The next time an admin opens or refreshes the Drift Report, Afterdone sees the new page version, marks the row <strong>Edited, rechecking</strong>, and checks the page again. Click <strong>Refresh</strong> after about a minute: if the sentence is fixed, the row is gone. Each recheck counts as one AI check. Up to 10 edited pages are rechecked each time the report loads, and none while automatic checks are paused, the monthly limit is reached, or there is no active subscription.</li>
 <li><strong>Dismiss.</strong> Hides the finding from the default view, for example when the sentence is intentionally historical. Click <strong>Show dismissed</strong> to see dismissed findings again, and <strong>Reopen</strong> to bring one back. If a later check finds different sentences on the same page, the finding reopens on its own.</li>
 <li><strong>Delete.</strong> Permanently removes the stored finding. Click <strong>Delete</strong>, then <strong>Confirm delete</strong>. To delete everything at once, use <a href="/docs/settings/#delete-data">Settings</a>.</li>
 </ul>
@@ -107,7 +107,7 @@
 </tr>
 <tr>
 <td><strong>Monthly check limit reached</strong></td>
-<td>This month's AI checks are used up. They resume on the 1st (UTC), or raise the limit in Settings.</td>
+<td>This month's AI checks are used up. They resume on the 1st (UTC), or raise the limit in the Settings tab.</td>
 </tr>
 </tbody>
 </table></div>

@@ -27,14 +27,15 @@
 </nav>
 <article>
 <h1 id="how-it-works">How it works</h1>
-<p class="meta">Last updated: December 5, 2026</p>
+<p class="meta">Last updated: December 23, 2026</p>
 <p>Afterdone runs in the background on Atlassian Forge. It never slows down a Jira transition or a release, and it never changes your content.</p>
 <h2 id="1-something-reaches-done">1. Something reaches Done</h2>
-<p>A check starts in one of three ways:</p>
+<p>A check starts in one of four ways:</p>
 <ul>
 <li><strong>An issue or Epic moves to Done.</strong> Any status in Jira's <strong>Done</strong> status category counts, so custom statuses such as Closed, Resolved, or Shipped work too, as long as they are in that (green) category.</li>
 <li><strong>A Jira version is released.</strong> Afterdone checks the finished issues in that version, up to 50 per release.</li>
 <li><strong>An admin clicks Check issue</strong> in the <a href="/docs/drift-report/#run-a-check-now">Drift Report</a>.</li>
+<li><strong>A page with an open finding was edited.</strong> Afterdone notices when an admin opens the Drift Report, and checks that page again.</li>
 </ul>
 <p>Automatic checks only run while they are turned on in <a href="/docs/settings/">Settings</a> and the subscription is active. If an issue is moved back out of Done before the check runs, Afterdone skips it.</p>
 <h2 id="2-afterdone-reads-the-issue">2. Afterdone reads the issue</h2>
@@ -44,7 +45,7 @@
 <p>Up to 5 Confluence pages per issue, in this order:</p>
 <ol>
 <li><strong>Pages linked from the issue</strong> (Confluence page links and web links that point to a Confluence page).</li>
-<li><strong>Pages that mention the issue key</strong>, found with a Confluence search.</li>
+<li><strong>Pages that mention the issue key</strong>, found with a Confluence search: as plain text, as a pasted Jira link, or in a Jira macro. Afterdone opens up to 20 search results and keeps only pages that contain that exact key.</li>
 </ol>
 <p>Afterdone can only read pages its app identity is allowed to view. Pages in spaces or with restrictions that block the app are skipped.</p>
 <h2 id="4-the-ai-compares-one-page-with-one-issue">4. The AI compares one page with one issue</h2>
