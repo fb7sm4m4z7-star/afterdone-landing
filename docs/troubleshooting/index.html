@@ -27,14 +27,14 @@
 </nav>
 <article>
 <h1 id="troubleshooting">Troubleshooting</h1>
-<p class="meta">Last updated: December 8, 2026</p>
+<p class="meta">Last updated: December 23, 2026</p>
 <p>Each section lists the symptom, the likely cause, and the fix. If none of these match, email <a href="mailto:hello@getafterdone.com">hello@getafterdone.com</a> with your site URL, the issue key, and a screenshot.</p>
 <h2 id="no-findings">No findings after an issue moved to Done</h2>
 <p><strong>Symptom:</strong> you moved an issue to Done, waited a minute, clicked <strong>Refresh</strong>, and nothing new appears.</p>
 <p><strong>Check these, in order:</strong></p>
 <ol>
 <li><strong>Was the page actually checked?</strong> Look at the line above the table: "<em>X</em> page(s) with conflicts · <em>Y</em> page check(s) stored". If <em>Y</em> went up, the check ran and found no contradiction. That is the most common result.</li>
-<li><strong>Is a page connected to the issue?</strong> Link the page from the issue (<strong>Link &gt; Confluence page</strong>) or type the issue key on the page. Then click <strong>Check issue</strong> in the Drift Report.</li>
+<li><strong>Is a page connected to the issue?</strong> Link the page from the issue (<strong>Link &gt; Confluence page</strong>) or mention the issue key on the page (plain text or a pasted Jira link). Then click <strong>Check issue</strong> in the Drift Report.</li>
 <li><strong>Can the app see the page?</strong> Pages in restricted spaces, or with view restrictions that exclude apps, are skipped.</li>
 <li><strong>Is the status in the Done category?</strong> In Jira workflow settings, the target status must be in the green <strong>Done</strong> category.</li>
 <li><strong>Are automatic checks on?</strong> If the setup panel shows <strong>Automatic checks on: Action needed</strong>, turn them on in <a href="/docs/settings/">Settings</a>.</li>
@@ -57,7 +57,7 @@
 <p><strong>Fix:</strong> raise the limit in <a href="/docs/settings/#monthly-ai-check-limit">Settings</a> if it's below 300, or wait until the 1st of next month (UTC), when checks resume automatically. Existing findings stay available.</p>
 <h2 id="no-active-license">Subscription not active</h2>
 <p><strong>Cause:</strong> Atlassian reports that the site's Afterdone subscription or trial isn't active. Automatic and manual checks are paused, and the <strong>Check issue</strong> button is disabled.</p>
-<p><strong>Fix:</strong> in Jira, go to <strong>Settings &gt; Apps &gt; Manage apps</strong>, find Afterdone, and start or renew the subscription. Then refresh the Drift Report. You can view and delete existing findings at any time, even without a license.</p>
+<p><strong>Fix:</strong> go to <a href="https://admin.atlassian.com">admin.atlassian.com</a>, select <strong>Apps &gt; Sites &gt;</strong> your site <strong>&gt; Connected apps</strong>, find Afterdone, and start or renew the subscription. Then refresh the Drift Report. You can view and delete existing findings at any time, even without a license.</p>
 <h2 id="last-error">A "Last error" line appears</h2>
 <p><strong>Symptom:</strong> under <strong>Usage this month</strong>, a line such as <code>Last error (2026-12-04 10:15 UTC): page-check PROJ-123 x page 45678: ...</code>.</p>
 <p><strong>Cause:</strong> a check stopped after its retries. Common reasons:</p>
